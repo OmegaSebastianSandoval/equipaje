@@ -597,7 +597,9 @@ document.addEventListener("DOMContentLoaded", function () {
         '<span class="lote-vuelo-texto"><strong>' +
         (bloqueado
           ? "Elige primero la aerolínea de conexión"
-          : "Seleccionar vuelo") +
+          : cfg.vueloObligatorio
+            ? "Seleccionar vuelo"
+            : "Seleccionar vuelo (opcional)") +
         "</strong></span>" +
         "</button>"
       );
@@ -845,7 +847,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (f.conexion === "1" && !f.conexionAerolinea) {
       return false;
     }
-    return !!(f.vuelo || f.manual);
+    // El vuelo solo es obligatorio para maletas over
+    return !cfg.vueloObligatorio || !!(f.vuelo || f.manual);
   }
 
   function actualizarBotones() {
@@ -1434,7 +1437,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (esRegistro && !cola.every(filaCompleta)) {
       aviso(
-        "Todas las maletas deben tener un vuelo (o un vuelo no listado).",
+        cfg.vueloObligatorio
+          ? "Todas las maletas deben tener un vuelo (o un vuelo no listado)."
+          : "Elige la aerolínea de conexión de las maletas que la tienen pendiente.",
         "error",
       );
       return;

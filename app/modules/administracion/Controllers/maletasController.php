@@ -439,7 +439,7 @@ class Administracion_maletasController extends Administracion_mainController
   /**
    * Registra una maleta y envia las notificaciones (correo y Dorabot) igual que antes.
    * @param array $input maleta_codigo, maleta_aerolinea, connection_select, connection, vuelo_id, vuelo_manual
-   * @param bool $exigirVuelo si es obligatorio asociar un vuelo (registro por lotes)
+   * @param bool $exigirVuelo validaciones del registro por lotes (el vuelo solo es obligatorio en over)
    * @return array ['status' => 'ok'|'error', 'mensaje' => string, 'maleta_id' => int]
    */
   private function registrarMaleta(array $input, $exigirVuelo)
@@ -479,6 +479,8 @@ class Administracion_maletasController extends Administracion_mainController
     }
 
     if ($exigirVuelo) {
+      // El vuelo solo es obligatorio para maletas over; en equipaje normal es opcional
+      $vueloObligatorio = Session::getInstance()->get('over') ? true : false;
       $vueloId = (int) ($input['vuelo_id'] ?? 0);
       $vueloManual = strtoupper(trim(preg_replace('/[^A-Za-z0-9 ]/', '', $input['vuelo_manual'] ?? '')));
       if ($vueloId > 0) {
@@ -496,7 +498,7 @@ class Administracion_maletasController extends Administracion_mainController
       } elseif ($vueloManual != '') {
         $data['maleta_vuelo_numero'] = substr($vueloManual, 0, 15);
         $data['maleta_vuelo_manual'] = 1;
-      } else {
+      } elseif ($vueloObligatorio) {
         return ['status' => 'error', 'mensaje' => 'Seleccione el vuelo'];
       }
     }
