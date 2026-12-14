@@ -5,9 +5,9 @@
 				<div class="alertas-resumen-icono"><i class="fas fa-bell"></i></div>
 				<div class="alertas-resumen-texto">
 					<h2>Alertas de salida</h2>
-					<p>Se avisa a la aerolínea cuando faltan
-						<strong><?= $this->info->info_pagina_alerta_minutos ? (int) $this->info->info_pagina_alerta_minutos : 60; ?> minutos</strong>
-						para la salida de un vuelo con maletas sin reclamar.</p>
+					<p>Se avisa a cada aerolínea con la alerta activa según los minutos configurados en su formulario
+						(por defecto <strong><?= $this->info->info_pagina_alerta_minutos ? (int) $this->info->info_pagina_alerta_minutos : 60; ?> minutos</strong>)
+						antes de la salida de un vuelo con maletas sin reclamar.</p>
 				</div>
 				<a class="btn btn-azul" href="/administracion/informacion/alertas"><i class="fas fa-pen-alt"></i> Configurar alertas</a>
 			</div>

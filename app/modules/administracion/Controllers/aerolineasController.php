@@ -115,6 +115,9 @@ class Administracion_aerolineasController extends Administracion_mainController
 		$this->_csrf->generateCode($this->_csrf_section);
 		$this->_view->csrf_section = $this->_csrf_section;
 		$this->_view->csrf = Session::getInstance()->get('csrf')[$this->_csrf_section];
+		$this->_view->errorAlerta = $this->_getSanitizedParam("error") == 'alerta';
+		$info = (new Administracion_Model_DbTable_Informacion())->getById(1);
+		$this->_view->minutosGlobal = (int) $info->info_pagina_alerta_minutos > 0 ? (int) $info->info_pagina_alerta_minutos : 60;
 		$id = $this->_getSanitizedParam("id");
 		if ($id > 0) {
 			$content = $this->mainModel->getById($id);
@@ -148,6 +151,10 @@ class Administracion_aerolineasController extends Administracion_mainController
 		$csrf = $this->_getSanitizedParam("csrf");
 		if (Session::getInstance()->get('csrf')[$this->_getSanitizedParam("csrf_section")] == $csrf ) {	
 			$data = $this->getData();
+			if (!$this->alertaValida($data)) {
+				header('Location: '.$this->route.'/manage?error=alerta');
+				exit;
+			}
 			$uploadImage =  new Core_Model_Upload_Image();
 			if($_FILES['aerolinea_imagen']['name'] != ''){
 				$data['aerolinea_imagen'] = $uploadImage->upload("aerolinea_imagen");
@@ -176,6 +183,10 @@ class Administracion_aerolineasController extends Administracion_mainController
 			$content = $this->mainModel->getById($id);
 			if ($content->aerolinea_id) {
 				$data = $this->getData();
+				if (!$this->alertaValida($data)) {
+					header('Location: '.$this->route.'/manage?id='.(int) $id.'&error=alerta');
+					exit;
+				}
 				$uploadImage =  new Core_Model_Upload_Image();
 				if($_FILES['aerolinea_imagen']['name'] != ''){
 					if($content->aerolinea_imagen){
@@ -241,7 +252,22 @@ class Administracion_aerolineasController extends Administracion_mainController
 		$data['aerolinea_imagen'] = "";
 		$data['aerolinea_correo_over'] = $this->_getSanitizedParam("aerolinea_correo_over");
     $data['aerolinea_telefono_over'] = $this->_getSanitizedParam("aerolinea_telefono_over");
+		$data['aerolinea_alerta_activa'] = $this->_getSanitizedParam("aerolinea_alerta_activa") == '1' ? 1 : 0;
+		$data['aerolinea_alerta_minutos'] = (int) $this->_getSanitizedParam("aerolinea_alerta_minutos");
 		return $data;
+	}
+
+	/**
+	 * Si la alerta de salida esta activa, los minutos son obligatorios (1 a 600).
+	 *
+	 * @return boolean
+	 */
+	private function alertaValida($data)
+	{
+		if ($data['aerolinea_alerta_activa'] != 1) {
+			return true;
+		}
+		return $data['aerolinea_alerta_minutos'] >= 1 && $data['aerolinea_alerta_minutos'] <= 600;
 	}
 	/**
      * Genera la consulta con los filtros de este controlador.

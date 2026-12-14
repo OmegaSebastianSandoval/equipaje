@@ -118,6 +118,39 @@
 					</label>
 					<div class="help-block with-errors"></div>
 				</div>
+				<?php
+				$alertaActiva = $this->getObjectVariable($this->content, 'aerolinea_alerta_activa') == 1;
+				$alertaMinutos = (int) $this->getObjectVariable($this->content, 'aerolinea_alerta_minutos');
+				if ($alertaMinutos <= 0) {
+					$alertaMinutos = (int) $this->minutosGlobal;
+				}
+				?>
+				<div class="col-12"><hr class="mt-3"><h5><i class="fas fa-bell"></i> Alerta de salida</h5></div>
+				<?php if ($this->errorAlerta) { ?>
+					<div class="col-12">
+						<div class="alert alert-danger" role="alert">No se guardó. Si la alerta está activa, escribe los minutos (entre 1 y 600).</div>
+					</div>
+				<?php } ?>
+				<div class="col-6 form-group">
+					<label class="control-label">Enviar alerta de salida</label>
+					<input type="checkbox" name="aerolinea_alerta_activa" id="aerolinea_alerta_activa" value="1" class="form-control switch-form" <?php if ($alertaActiva) {
+						echo "checked";
+					} ?>>
+					<div class="help-block with-errors">Si está desactivada no se envía correo ni WhatsApp y las maletas de esta aerolínea no se resaltan en rojo/amarillo.</div>
+				</div>
+				<div class="col-6 form-group">
+					<label for="aerolinea_alerta_minutos" class="control-label">Minutos antes de la salida</label>
+					<label class="input-group">
+						<div class="input-group-prepend">
+							<span class="input-group-text input-icono fondo-azul"><i class="fas fa-clock"></i></span>
+						</div>
+						<input type="number" min="1" max="600" step="1" value="<?= $alertaMinutos; ?>" name="aerolinea_alerta_minutos"
+							id="aerolinea_alerta_minutos" class="form-control" <?php if ($alertaActiva) {
+								echo "required";
+							} ?>>
+					</label>
+					<div class="help-block with-errors">Obligatorio si la alerta está activa (1 a 600). El amarillo aparece cuando falta el doble de este tiempo.</div>
+				</div>
 			</div>
 		</div>
 		<div class="botones-acciones">
@@ -126,3 +159,18 @@
 		</div>
 	</form>
 </div>
+<script>
+	// Los minutos de alerta solo son obligatorios si la alerta esta activa (jQuery carga al final del layout)
+	window.addEventListener('load', function () {
+		var $activa = $('#aerolinea_alerta_activa');
+		var $minutos = $('#aerolinea_alerta_minutos');
+		function actualizarMinutos() {
+			var activa = $activa.is(':checked');
+			$minutos.prop('required', activa).prop('readonly', !activa);
+		}
+		$activa.on('change switchChange.bootstrapSwitch', function () {
+			setTimeout(actualizarMinutos, 0);
+		});
+		actualizarMinutos();
+	});
+</script>

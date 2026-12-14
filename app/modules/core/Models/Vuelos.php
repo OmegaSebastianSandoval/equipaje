@@ -283,10 +283,30 @@ class Core_Model_Vuelos
   }
 
   /**
+   * Aerolinea a la que se avisa por la maleta: la de conexion si la maleta es de conexion.
+   * @return string codigo de la aerolinea
+   */
+  public static function aerolineaEfectiva($maleta)
+  {
+    return $maleta->maleta_conexion == '1' ? $maleta->maleta_aerolinea_conexion : $maleta->maleta_aerolinea;
+  }
+
+  /**
+   * Minutos de alerta que aplican a la maleta (0 = alerta desactivada para su aerolinea).
+   * @param object $maleta fila de maletas
+   * @param array $minutosPorAerolinea resultado de Administracion_Model_DbTable_Aerolineas::minutosAlerta()
+   * @return integer
+   */
+  public static function minutosAlerta($maleta, $minutosPorAerolinea)
+  {
+    return (int) ($minutosPorAerolinea[self::aerolineaEfectiva($maleta)] ?? 0);
+  }
+
+  /**
    * Datos de salida y urgencia de una maleta para las pantallas y el listado.
    * @param object $maleta fila de maletas
    * @param object|null $vuelo fila de vuelos (si la maleta tiene vuelo del XML)
-   * @param integer $alertaMinutos info_pagina_alerta_minutos
+   * @param integer $alertaMinutos minutos de alerta de la aerolinea (0 = sin resaltado rojo/amarillo)
    * @return array
    */
   public static function estadoSalida($maleta, $vuelo, $alertaMinutos)
@@ -328,7 +348,9 @@ class Core_Model_Vuelos
       $res['urgencia'] = 'salio';
     } else {
       $res['tiempo_restante'] = self::formatoMinutos($minutos);
-      if ($minutos < $alertaMinutos) {
+      if ($alertaMinutos <= 0) {
+        // Alerta desactivada para la aerolinea: sin resaltado
+      } elseif ($minutos < $alertaMinutos) {
         $res['urgencia'] = 'alta';
       } elseif ($minutos < $alertaMinutos * 2) {
         $res['urgencia'] = 'media';

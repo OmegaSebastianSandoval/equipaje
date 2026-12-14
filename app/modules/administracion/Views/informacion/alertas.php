@@ -11,7 +11,7 @@
 		<div class="content-dashboard">
 			<div class="row">
 				<div class="col-12 form-group">
-					<label for="info_pagina_alerta_minutos" class="control-label">Minutos antes de la salida</label>
+					<label for="info_pagina_alerta_minutos" class="control-label">Minutos antes de la salida (valor por defecto)</label>
 					<label class="input-group">
 						<div class="input-group-prepend">
 							<span class="input-group-text input-icono fondo-azul"><i class="fas fa-clock"></i></span>
@@ -20,9 +20,12 @@
 							id="info_pagina_alerta_minutos" value="<?php echo (int) $this->minutos; ?>" required>
 					</label>
 					<div class="help-block">
-						Cuando falten estos minutos para la salida de un vuelo que tiene maletas sin reclamar, se le envía una alerta a la
-						aerolínea (una sola vez por vuelo). También define el resaltado en rojo de las pantallas y del listado de maletas;
-						el amarillo aparece cuando falta el doble de este tiempo.
+						La alerta se activa y se configura en el formulario de cada aerolínea (Aerolíneas → editar → Alerta de salida).
+						Este valor solo se usa para las aerolíneas con la alerta activa que no tienen minutos propios.
+						Cuando faltan esos minutos para la salida de un vuelo con maletas sin reclamar, se le envía una alerta a la
+						aerolínea (una sola vez por vuelo). Los mismos minutos definen el resaltado en rojo de las pantallas y del listado
+						de maletas; el amarillo aparece cuando falta el doble de ese tiempo. Las aerolíneas con la alerta desactivada no
+						reciben alerta ni se resaltan.
 					</div>
 				</div>
 			</div>

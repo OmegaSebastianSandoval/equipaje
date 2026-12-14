@@ -1,7 +1,10 @@
 <?php
 
 
-if (isset($_COOKIE['consentimiento']) && $_COOKIE['consentimiento'] === 'aceptado') {
+// El administrador siempre necesita sesión (login y CSRF); sin esto el primer
+// intento de login falla porque la cookie de consentimiento aún no existe.
+$esAdministracion = strpos($_SERVER['REQUEST_URI'] ?? '', '/administracion') === 0;
+if ($esAdministracion || (isset($_COOKIE['consentimiento']) && $_COOKIE['consentimiento'] === 'aceptado')) {
   ini_set('session.cookie_httponly', 1);  // Evita acceso desde JS (protege de XSS)
   ini_set('session.cookie_secure', 1);    // Solo por HTTPS
   ini_set('session.use_strict_mode', 1);  // PHP no acepta IDs de sesión no creados por el servidor
