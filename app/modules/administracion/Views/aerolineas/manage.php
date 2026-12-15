@@ -136,7 +136,7 @@
 					<input type="checkbox" name="aerolinea_alerta_activa" id="aerolinea_alerta_activa" value="1" class="form-control switch-form" <?php if ($alertaActiva) {
 						echo "checked";
 					} ?>>
-					<div class="help-block with-errors">Si está desactivada no se envía correo ni WhatsApp y las maletas de esta aerolínea no se resaltan en rojo/amarillo.</div>
+					<div class="help-block with-errors">Si está desactivada no se envía correo ni WhatsApp. Los colores de las pantallas no dependen de esta opción.</div>
 				</div>
 				<div class="col-6 form-group">
 					<label for="aerolinea_alerta_minutos" class="control-label">Minutos antes de la salida</label>
@@ -149,7 +149,7 @@
 								echo "required";
 							} ?>>
 					</label>
-					<div class="help-block with-errors">Obligatorio si la alerta está activa (1 a 600). El amarillo aparece cuando falta el doble de este tiempo.</div>
+					<div class="help-block with-errors">Obligatorio si la alerta está activa (1 a 600). Solo define cuándo se avisa a la aerolínea, no los colores de las pantallas.</div>
 				</div>
 			</div>
 		</div>

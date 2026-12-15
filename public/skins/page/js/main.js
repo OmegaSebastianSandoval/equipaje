@@ -1,266 +1,142 @@
-// Resalta las maletas cuyo vuelo esta por salir (o ya salio) sin ser reclamadas
-function claseUrgencia(urgencia) {
-  if (urgencia === "alta" || urgencia === "salio") {
-    return "table-danger";
-  }
-  if (urgencia === "media") {
-    return "table-warning";
-  }
-  return "";
+// Presentacion de cada urgencia (los minutos que la definen estan en Core_Model_Vuelos)
+const URGENCIAS = {
+  alta: { clase: "urgente", etiqueta: "URGENTE" },
+  media: { clase: "atencion", etiqueta: "PRÓXIMO" },
+  baja: { clase: "atiempo", etiqueta: "A TIEMPO" },
+};
+
+// El vuelo ya salio o fue cancelado: la fila va en gris y al final de la lista
+function esInactiva(item) {
+  return item.urgencia === "salio" || item.tiempo_restante === "Cancelado";
 }
 
+function claseFila(item) {
+  if (esInactiva(item)) {
+    return "inactivo";
+  }
+  return URGENCIAS[item.urgencia] ? URGENCIAS[item.urgencia].clase : "";
+}
+
+// Tiempo restante con su etiqueta de texto, para no depender solo del color
+function tiempoRestante(item) {
+  if (esInactiva(item)) {
+    return `<span class="etiqueta">${item.tiempo_restante.toUpperCase()}</span>`;
+  }
+  const urgencia = URGENCIAS[item.urgencia];
+  return (
+    item.tiempo_restante +
+    (urgencia ? ` <span class="etiqueta">${urgencia.etiqueta}</span>` : "")
+  );
+}
+
+// Pantallas de maletas no reclamadas: cada vista tiene un solo tbody y consulta solo su lista
 $(document).ready(function () {
   const intervalTime = 10000; // 10 segundos
-  let currentPage = 0;
-  let baggageList = [];
+  const requestTimeout = 20000; // 20 segundos
 
-  function fetchBaggage() {
-    $.ajax({
-      url: "/page/index/getNoReclamadas",
-      method: "post",
-      dataType: "json",
-      success: function (response) {
-        if (response.status === "success") {
-          baggageList = response.data; // Ajusta según la estructura de tu respuesta
-          currentPage = 0;
-          displayPage();
-        } else {
-          console.error("Error fetching data");
-        }
-      },
-      error: function () {
-        console.error("Error fetching data");
-      },
-    });
-  }
-
-  function displayPage() {
-    const itemsPerPage = Math.floor($(window).height() / 60) - 2; // Asume 50px por fila
-    const start = currentPage * itemsPerPage;
-    const end = start + itemsPerPage;
-    const pageItems = baggageList.slice(start, end);
-
-    $("#baggageTbody").empty();
-    pageItems.forEach((item) => {
-      $("#baggageTbody").append(`
-                <tr class="${claseUrgencia(item.urgencia)}">
+  function filaMaleta(item, esOver) {
+    return `
+                <tr class="${claseFila(item)}">
                     <td>${item.maleta_codigo}</td>
                     <td>${item.aerolinea_imagen ? `<img src="/images/${item.aerolinea_imagen}" alt="">` : item.aerolinea_nombre}</td>
                     <td>${item.vuelo !== "—" ? `<strong>${item.vuelo}</strong>` : item.vuelo}</td>
                     <td>${item.salida || "—"}</td>
-                    <td>${item.tiempo_restante}</td>
+                    <td class="tiempo-restante">${tiempoRestante(item)}</td>
                     <td><h5><span class="badge text-bg-${item.maleta_color}">${item.maleta_estado}</span></h5></td>
                     <td>${item.tiempo_espera}</td>
                     <td class="fecha">${item.maleta_fingreso}</td>
                     <td>${item.maleta_hingreso}</td>
+                    ${esOver ? `<td>${item.maleta_over_tipo}</td>` : ""}
                 </tr>
-            `);
-    });
-
-    currentPage++;
-    if (start + itemsPerPage >= baggageList.length) {
-      currentPage = 0;
-      setTimeout(fetchBaggage, intervalTime);
-    } else {
-      setTimeout(displayPage, intervalTime);
-    }
+            `;
   }
 
-  fetchBaggage();
+  function iniciarPantalla(selector, url, esOver) {
+    const $tbody = $(selector);
+    if ($tbody.length === 0) {
+      return;
+    }
+    let maletas = [];
+    let siguiente = 0; // primera maleta de la proxima pagina
 
-  // REGION OVER NUEVO
+    function consultar() {
+      $.ajax({
+        url: url,
+        method: "post",
+        dataType: "json",
+        timeout: requestTimeout,
+        success: function (response) {
+          if (
+            response &&
+            response.status === "success" &&
+            Array.isArray(response.data)
+          ) {
+            // Las inactivas van al final; el resto conserva el orden del servidor
+            maletas = response.data
+              .filter((item) => !esInactiva(item))
+              .concat(response.data.filter(esInactiva));
+            siguiente = 0;
+            mostrarPagina();
+          } else {
+            reintentar();
+          }
+        },
+        error: reintentar,
+      });
+    }
 
-  // **************************************
-  // OVER 1 INICIO
-  // **************************************
-  let currentPageOverUno = 0;
-  let baggageListOverUno = [];
+    // Deja en pantalla lo ultimo que se mostro y vuelve a consultar
+    function reintentar() {
+      console.error(
+        "Error consultando las maletas, se reintenta en " +
+          intervalTime / 1000 +
+          " segundos",
+      );
+      setTimeout(consultar, intervalTime);
+    }
 
-  function fetchBaggageOverUno() {
-    $.ajax({
-      url: "/page/index/getNoReclamadasOverUno",
-      method: "post",
-      dataType: "json",
-      success: function (response) {
-        if (response.status === "success") {
-          baggageListOverUno = response.data; // Ajusta según la estructura de tu respuesta
-          currentPageOverUno = 0;
-          displayPageOverUno();
-        } else {
-          console.error("Error fetching data");
+    // Agrega filas hasta llenar el alto de la ventana; la que no cabe completa pasa a la pagina siguiente
+    function mostrarPagina() {
+      const inicio = siguiente;
+      $tbody.empty();
+      while (siguiente < maletas.length) {
+        const $fila = $(filaMaleta(maletas[siguiente], esOver).trim()).appendTo(
+          $tbody,
+        );
+        const noCabe =
+          Math.floor($fila[0].getBoundingClientRect().bottom) >
+          window.innerHeight;
+        if (noCabe && siguiente > inicio) {
+          $fila.remove();
+          break;
         }
-      },
-      error: function () {
-        console.error("Error fetching data");
-      },
-    });
-  }
-  function displayPageOverUno() {
-    const itemsPerPage = Math.floor($(window).height() / 60) - 2; // Asume 50px por fila
-    const start = currentPageOverUno * itemsPerPage;
-    const end = start + itemsPerPage;
-    const pageItemsOverUno = baggageListOverUno.slice(start, end);
-
-    $("#baggageTbodyOverUno").empty();
-    pageItemsOverUno.forEach((item) => {
-      $("#baggageTbodyOverUno").append(`
-                <tr class="${claseUrgencia(item.urgencia)}">
-                    <td>${item.maleta_codigo}</td>
-                    <td>${item.aerolinea_imagen ? `<img src="/images/${item.aerolinea_imagen}" alt="">` : item.aerolinea_nombre}</td>
-                    <td>${item.vuelo !== "—" ? `<strong>${item.vuelo}</strong>` : item.vuelo}</td>
-                    <td>${item.salida || "—"}</td>
-                    <td>${item.tiempo_restante}</td>
-                    <td><h5><span class="badge text-bg-${item.maleta_color}">${item.maleta_estado}</span></h5></td>
-                    <td>${item.tiempo_espera}</td>
-                    <td class="fecha">${item.maleta_fingreso}</td>
-                    <td>${item.maleta_hingreso}</td>
-                      <td>${item.maleta_over_tipo}</td>
-                </tr>
-            `);
-    });
-
-    currentPageOverUno++;
-    if (start + itemsPerPage >= baggageListOverUno.length) {
-      currentPageOverUno = 0;
-      setTimeout(fetchBaggageOverUno, intervalTime);
-    } else {
-      setTimeout(displayPageOverUno, intervalTime);
+        siguiente++;
+      }
+      setTimeout(
+        siguiente >= maletas.length ? consultar : mostrarPagina,
+        intervalTime,
+      );
     }
+
+    consultar();
   }
 
-  fetchBaggageOverUno();
-
-  // **************************************
-  // OVER 1 FIN
-  // **************************************
-
-  // **************************************
-  // OVER 2 INICIO
-  // **************************************
-  let currentPageOverDos = 0;
-  let baggageListOverDos = [];
-
-  function fetchBaggageOverDos() {
-    $.ajax({
-      url: "/page/index/getNoReclamadasOverDos",
-      method: "post",
-      dataType: "json",
-      success: function (response) {
-        if (response.status === "success") {
-          baggageListOverDos = response.data; // Ajusta según la estructura de tu respuesta
-          currentPageOverDos = 0;
-          displayPageOverDos();
-        } else {
-          console.error("Error fetching data");
-        }
-      },
-      error: function () {
-        console.error("Error fetching data");
-      },
-    });
-  }
-  function displayPageOverDos() {
-    const itemsPerPage = Math.floor($(window).height() / 60) - 2; // Asume 50px por fila
-    const start = currentPageOverDos * itemsPerPage;
-    const end = start + itemsPerPage;
-    const pageItemsOverDos = baggageListOverDos.slice(start, end);
-
-    $("#baggageTbodyOverDos").empty();
-    pageItemsOverDos.forEach((item) => {
-      $("#baggageTbodyOverDos").append(`
-                <tr class="${claseUrgencia(item.urgencia)}">
-                    <td>${item.maleta_codigo}</td>
-                    <td>${item.aerolinea_imagen ? `<img src="/images/${item.aerolinea_imagen}" alt="">` : item.aerolinea_nombre}</td>
-                    <td>${item.vuelo !== "—" ? `<strong>${item.vuelo}</strong>` : item.vuelo}</td>
-                    <td>${item.salida || "—"}</td>
-                    <td>${item.tiempo_restante}</td>
-                    <td><h5><span class="badge text-bg-${item.maleta_color}">${item.maleta_estado}</span></h5></td>
-                    <td>${item.tiempo_espera}</td>
-                    <td class="fecha">${item.maleta_fingreso}</td>
-                    <td>${item.maleta_hingreso}</td>
-                    <td>${item.maleta_over_tipo}</td>
-                </tr>
-            `);
-    });
-
-    currentPageOverDos++;
-    if (start + itemsPerPage >= baggageListOverDos.length) {
-      currentPageOverDos = 0;
-      setTimeout(fetchBaggageOverDos, intervalTime);
-    } else {
-      setTimeout(displayPageOverDos, intervalTime);
-    }
-  }
-
-  fetchBaggageOverDos();
-
-  // **************************************
-  // OVER 2 FIN
-  // **************************************
-
-  // **************************************
-  // OVER 3 INICIO
-  // **************************************
-  let currentPageOverTres = 0;
-  let baggageListOverTres = [];
-
-  function fetchBaggageOverTres() {
-    $.ajax({
-      url: "/page/index/getNoReclamadasOverTres",
-      method: "post",
-      dataType: "json",
-      success: function (response) {
-        if (response.status === "success") {
-          baggageListOverTres = response.data; // Ajusta según la estructura de tu respuesta
-          currentPageOverTres = 0;
-          displayPageOverTres();
-        } else {
-          console.error("Error fetching data");
-        }
-      },
-      error: function () {
-        console.error("Error fetching data");
-      },
-    });
-  }
-  function displayPageOverTres() {
-    const itemsPerPage = Math.floor($(window).height() / 60) - 2; // Asume 50px por fila
-    const start = currentPageOverTres * itemsPerPage;
-    const end = start + itemsPerPage;
-    const pageItemsOverTres = baggageListOverTres.slice(start, end);
-
-    $("#baggageTbodyOverTres").empty();
-    pageItemsOverTres.forEach((item) => {
-      $("#baggageTbodyOverTres").append(`
-                <tr class="${claseUrgencia(item.urgencia)}">
-                    <td>${item.maleta_codigo}</td>
-                    <td>${item.aerolinea_imagen ? `<img src="/images/${item.aerolinea_imagen}" alt="">` : item.aerolinea_nombre}</td>
-                    <td>${item.vuelo !== "—" ? `<strong>${item.vuelo}</strong>` : item.vuelo}</td>
-                    <td>${item.salida || "—"}</td>
-                    <td>${item.tiempo_restante}</td>
-                    <td><h5><span class="badge text-bg-${item.maleta_color}">${item.maleta_estado}</span></h5></td>
-                    <td>${item.tiempo_espera}</td>
-                    <td class="fecha">${item.maleta_fingreso}</td>
-                    <td>${item.maleta_hingreso}</td>
-                    <td>${item.maleta_over_tipo}</td>
-                </tr>
-            `);
-    });
-
-    currentPageOverTres++;
-    if (start + itemsPerPage >= baggageListOverTres.length) {
-      currentPageOverTres = 0;
-      setTimeout(fetchBaggageOverTres, intervalTime);
-    } else {
-      setTimeout(displayPageOverTres, intervalTime);
-    }
-  }
-
-  fetchBaggageOverTres();
-
-  // **************************************
-  // OVER 3 FIN
-  // **************************************
+  iniciarPantalla("#baggageTbody", "/page/index/getNoReclamadas", false);
+  iniciarPantalla(
+    "#baggageTbodyOverUno",
+    "/page/index/getNoReclamadasOverUno",
+    true,
+  );
+  iniciarPantalla(
+    "#baggageTbodyOverDos",
+    "/page/index/getNoReclamadasOverDos",
+    true,
+  );
+  iniciarPantalla(
+    "#baggageTbodyOverTres",
+    "/page/index/getNoReclamadasOverTres",
+    true,
+  );
 });
 // El reclamo de maletas (#maleta_codigo) se maneja en reclamos.js
 

@@ -23,9 +23,11 @@
 						La alerta se activa y se configura en el formulario de cada aerolínea (Aerolíneas → editar → Alerta de salida).
 						Este valor solo se usa para las aerolíneas con la alerta activa que no tienen minutos propios.
 						Cuando faltan esos minutos para la salida de un vuelo con maletas sin reclamar, se le envía una alerta a la
-						aerolínea (una sola vez por vuelo). Los mismos minutos definen el resaltado en rojo de las pantallas y del listado
-						de maletas; el amarillo aparece cuando falta el doble de ese tiempo. Las aerolíneas con la alerta desactivada no
-						reciben alerta ni se resaltan.
+						aerolínea (una sola vez por vuelo). Las aerolíneas con la alerta desactivada no reciben alerta.
+						<br>Estos minutos no cambian los colores de las pantallas y del listado de maletas, que son iguales para todas las
+						aerolíneas: verde con más de <?php echo Core_Model_Vuelos::MINUTOS_VERDE; ?> minutos para la salida, amarillo entre
+						<?php echo Core_Model_Vuelos::MINUTOS_ROJO; ?> y <?php echo Core_Model_Vuelos::MINUTOS_VERDE; ?>, y rojo con menos de
+						<?php echo Core_Model_Vuelos::MINUTOS_ROJO; ?>.
 					</div>
 				</div>
 			</div>

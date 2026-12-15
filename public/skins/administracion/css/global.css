@@ -2,7 +2,7 @@
 @import url(../fuentes/fuentes.css);
 @import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
 
-:root{
+:root {
   --yellow: #ffd344;
   --black: #000000;
   --white: #ffffff;
@@ -1195,7 +1195,7 @@ label.input-group {
 
 /* fin  cambio de color Tiny */
 
-.maletas-bx{
+.maletas-bx {
   padding: 100px 30px;
   border-radius: 30px;
   box-shadow: 0 0 15px 10px #00000010;
@@ -1203,37 +1203,41 @@ label.input-group {
   font-family: 'Exo 2';
   margin: 20px 0;
 }
-.maletas-bx *:not(i){
+
+.maletas-bx *:not(i) {
   font-family: 'Exo 2';
 }
-.maletas-bx img{
+
+.maletas-bx img {
   max-width: 400px;
   min-width: 300px;
   width: 70%;
   margin-bottom: 20px;
 }
 
-.maletas-bx form h2{
+.maletas-bx form h2 {
   color: #094483;
   font-size: 40px;
   font-family: "Exo 2";
 }
 
-.maletas-bx .bag-code-wrapper{
+.maletas-bx .bag-code-wrapper {
   display: flex;
   align-items: center;
   border-radius: 5px;
   gap: 10px;
 }
 
-.maletas-bx .bag-code-wrapper input{
+.maletas-bx .bag-code-wrapper input {
   padding: 10px 15px;
   height: 50px;
 }
-.maletas-bx .bag-code-wrapper input:focus{
+
+.maletas-bx .bag-code-wrapper input:focus {
   outline: none;
 }
-.maletas-bx .bag-code-wrapper label{
+
+.maletas-bx .bag-code-wrapper label {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1245,7 +1249,8 @@ label.input-group {
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx .bag-code-wrapper button{
+
+.maletas-bx .bag-code-wrapper button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1254,22 +1259,24 @@ label.input-group {
   border-radius: 5px;
   background-color: #094483;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx .bag-code-bx p{
+
+.maletas-bx .bag-code-bx p {
   margin-top: 5px;
   color: #9b9a9a;
   line-height: 1;
   font-size: 12px;
 }
 
-.maletas-bx form input{
+.maletas-bx form input {
   padding: 10px 15px;
   height: 50px;
 }
-.maletas-bx form button.registrar{
+
+.maletas-bx form button.registrar {
   padding: 10px 15px;
   height: 50px;
   display: flex;
@@ -1280,17 +1287,19 @@ label.input-group {
   border-radius: 5px;
   background-color: #094483;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx form button.registrar:disabled{
+
+.maletas-bx form button.registrar:disabled {
   background-color: #ccc;
   color: #FFF;
   cursor: not-allowed;
 
 }
-.maletas-bx .buttons a{
+
+.maletas-bx .buttons a {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1299,31 +1308,34 @@ label.input-group {
   border-radius: 5px;
   background-color: #033162;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
   text-decoration: none;
 }
-.maletas-bx .buttons a i{
+
+.maletas-bx .buttons a i {
   margin-right: 5px;
 }
-.maletas-bx form select{
+
+.maletas-bx form select {
   padding: 10px 15px;
   height: 50px;
 }
 
 @media screen and (max-width: 980px) {
-  .maletas-bx img{
+  .maletas-bx img {
     max-width: 200px;
     min-width: 150px;
   }
-  .maletas-bx form button.registrar{
+
+  .maletas-bx form button.registrar {
     margin-top: 15px;
   }
 }
 
 header {
-  background:  var(--black);
+  background: var(--black);
   min-height: 80px;
   color: var(--yellow);
   padding-top: 15px;
@@ -1342,7 +1354,7 @@ header {
 }
 
 .panel-titulo {
-  color:  var(--yellow);
+  color: var(--yellow);
   background: var(--black);
   font-size: 16px;
   text-indent: 10px;
@@ -1362,10 +1374,12 @@ header {
   font-size: 22px;
   font-weight: bold;
 }
-.titulo-principal i{
+
+.titulo-principal i {
   color: var(--white);
 }
-.input-icono{
+
+.input-icono {
   background-color: var(--yellow);
   color: var(--black);
 }
@@ -1375,15 +1389,18 @@ header {
   color: var(--yellow) !important;
   border: 1px solid var(--black);
 }
-.btn-azul i{
+
+.btn-azul i {
   color: var(--white);
 }
+
 .btn-azul-claro {
   background: var(--black);
   color: var(--yellow) !important;
   border: 1px solid var(--black);
 }
-.btn-azul-claro i{
+
+.btn-azul-claro i {
   color: var(--white);
 }
 
@@ -1394,7 +1411,8 @@ header {
   margin-top: 20px;
   margin-bottom: 20px;
 }
-.btn-success{
+
+.btn-success {
   color: var(--yellow);
   background: var(--black) !important;
   border: 1px solid var(--yellow);
@@ -1406,13 +1424,15 @@ header {
   color: var(--black);
   font-weight: 600;
 }
+
 .btn-verde {
   background: var(--black);
   color: var(--yellow) !important;
   border: 1px solid var(--black);
 }
 
-.bootstrap-switch .bootstrap-switch-handle-off.bootstrap-switch-primary, .bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-primary {
+.bootstrap-switch .bootstrap-switch-handle-off.bootstrap-switch-primary,
+.bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-primary {
   color: var(--yellow);
   background: var(--black);
 }
@@ -1446,6 +1466,7 @@ header {
 .contenedor-informacion .icono-seo.log {
   background: var(--yellow);
 }
+
 #panel-botones {
   background: #ececec;
   color: var(--black);
@@ -1473,7 +1494,7 @@ header {
   color: var(--yellow);
 }
 
-#panel-botones li a:hover{
+#panel-botones li a:hover {
   border-left: 4px var(--yellow) solid;
   background: #00000080;
   color: var(--yellow);
@@ -1613,7 +1634,8 @@ header {
   color: var(--black);
   border: 1px solid var(--black);
 }
-.login-caja .login-content .form-control::placeholder{
+
+.login-caja .login-content .form-control::placeholder {
   color: var(--black);
 }
 
@@ -1770,7 +1792,7 @@ header {
   }
 
   /* Los formularios usan col-N sin breakpoint: se apilan en pantallas pequeñas */
-  #contenido_general .row > [class*="col-"] {
+  #contenido_general .row>[class*="col-"] {
     flex: 0 0 100%;
     max-width: 100%;
     width: 100%;
@@ -1836,6 +1858,7 @@ header {
 }
 
 @media screen and (max-width: 575.98px) {
+
   /* El footer y la caja van en el flujo normal: al abrir el teclado o crecer el
      contenido, el footer queda al final y no a mitad de pantalla */
   .login-fondo {
@@ -1881,7 +1904,7 @@ header {
 
 /* Registro y reclamo por lotes */
 /* La ilustracion conserva su proporcion (la columna es flex y la estiraba) */
-.maletas-bx img.lote-ilustracion{
+.maletas-bx img.lote-ilustracion {
   width: 100%;
   max-width: 260px;
   min-width: 0;
@@ -1889,7 +1912,8 @@ header {
   margin-bottom: 0;
   object-fit: contain;
 }
-.maletas-bx .lote-tipo{
+
+.maletas-bx .lote-tipo {
   display: inline-block;
   margin-top: 6px;
   padding: 4px 12px;
@@ -1899,12 +1923,14 @@ header {
   font-size: 0.85rem;
   font-weight: 600;
 }
+
 /* Avisos: al escanear (#lote-aviso) y resumen al terminar el envio (.lote-resumen) */
-.maletas-bx .lote-aviso:empty{
+.maletas-bx .lote-aviso:empty {
   display: none;
 }
+
 .maletas-bx .lote-aviso,
-.maletas-bx .lote-resumen{
+.maletas-bx .lote-resumen {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1915,29 +1941,33 @@ header {
   font-size: 15px;
   line-height: 1.3;
 }
+
 .maletas-bx .lote-aviso i,
-.maletas-bx .lote-resumen i{
+.maletas-bx .lote-resumen i {
   flex-shrink: 0;
   font-size: 1.15rem;
 }
+
 .maletas-bx .lote-aviso.aviso-ok,
-.maletas-bx .lote-resumen.aviso-ok{
+.maletas-bx .lote-resumen.aviso-ok {
   /* border-left-color: #198754; */
   background-color: #e6f4ec;
   color: #0f5132;
 }
+
 .maletas-bx .lote-aviso.aviso-error,
-.maletas-bx .lote-resumen.aviso-error{
+.maletas-bx .lote-resumen.aviso-error {
   /* border-left-color: #dc3545; */
   background-color: #fbe9eb;
   color: #842029;
 }
-.maletas-bx .lote-resumen{
+
+.maletas-bx .lote-resumen {
   margin-top: 0;
 }
 
 /* Barra de filtros de vuelos */
-.maletas-bx .lote-toolbar{
+.maletas-bx .lote-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1946,22 +1976,26 @@ header {
   border-radius: 10px;
   background-color: var(--white);
 }
-.maletas-bx .lote-toolbar-titulo{
+
+.maletas-bx .lote-toolbar-titulo {
   font-weight: 600;
   color: var(--black);
 }
-.maletas-bx .lote-segmento{
+
+.maletas-bx .lote-segmento {
   display: inline-flex;
   border-radius: 5px;
   overflow: hidden;
   border: 1px solid var(--black);
 }
-.maletas-bx .lote-segmento input{
+
+.maletas-bx .lote-segmento input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
-.maletas-bx .lote-segmento label{
+
+.maletas-bx .lote-segmento label {
   padding: 6px 14px;
   font-size: 14px;
   cursor: pointer;
@@ -1969,21 +2003,24 @@ header {
   color: var(--black);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.maletas-bx .lote-segmento input:checked + label{
+
+.maletas-bx .lote-segmento input:checked+label {
   background-color: var(--black);
   color: var(--yellow);
 }
-.maletas-bx .lote-segmento input:focus-visible + label{
+
+.maletas-bx .lote-segmento input:focus-visible+label {
   outline: 2px solid var(--yellow);
   outline-offset: -2px;
 }
 
 /* Los inputs del formulario tienen height: 50px; el switch y las casillas no */
-.maletas-bx form input[type="checkbox"]{
+.maletas-bx form input[type="checkbox"] {
   height: auto;
   padding: 0;
 }
-.maletas-bx .lote-switch{
+
+.maletas-bx .lote-switch {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1992,7 +2029,8 @@ header {
   font-size: 14px;
   color: var(--black);
 }
-.maletas-bx .lote-switch .form-check-input{
+
+.maletas-bx .lote-switch .form-check-input {
   width: 2.4em;
   height: 1.3em;
   margin: 0;
@@ -2000,17 +2038,21 @@ header {
   cursor: pointer;
   border-color: #9b9a9a;
 }
-.maletas-bx .lote-switch .form-check-input:checked{
+
+.maletas-bx .lote-switch .form-check-input:checked {
   background-color: var(--black);
   border-color: var(--black);
 }
-.maletas-bx .lote-switch .form-check-input:focus{
+
+.maletas-bx .lote-switch .form-check-input:focus {
   box-shadow: 0 0 0 3px rgba(255, 211, 68, 0.5);
 }
-.maletas-bx .lote-switch label{
+
+.maletas-bx .lote-switch label {
   cursor: pointer;
 }
-.maletas-bx .lote-boton{
+
+.maletas-bx .lote-boton {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2022,93 +2064,110 @@ header {
   font-size: 14px;
   cursor: pointer;
 }
-.maletas-bx .lote-boton:disabled{
+
+.maletas-bx .lote-boton:disabled {
   background-color: #ccc;
   color: #fff;
   cursor: not-allowed;
 }
-.maletas-bx .lote-toolbar .lote-boton{
+
+.maletas-bx .lote-toolbar .lote-boton {
   margin-left: auto;
 }
 
 /* Lista del lote */
-.maletas-bx .lote-lista{
+.maletas-bx .lote-lista {
   border-radius: 10px;
   background-color: var(--white);
   max-height: 50vh;
   overflow-y: auto;
 }
-.maletas-bx .lote-vacio{
+
+.maletas-bx .lote-vacio {
   padding: 28px 15px;
   text-align: center;
   color: #9b9a9a;
 }
-.maletas-bx .lote-vacio i{
+
+.maletas-bx .lote-vacio i {
   display: block;
   margin-bottom: 6px;
   font-size: 1.6rem;
 }
-.maletas-bx .lote-item{
+
+.maletas-bx .lote-item {
   padding: 12px 15px;
   border-bottom: 1px solid #e3e3e3;
   border-left: 4px solid transparent;
 }
-.maletas-bx .lote-item:last-child{
+
+.maletas-bx .lote-item:last-child {
   border-bottom: 0;
 }
-.maletas-bx .lote-item-error{
+
+.maletas-bx .lote-item-error {
   background-color: #fdf0f1;
   border-left-color: #dc3545;
 }
-.maletas-bx .lote-item-ok{
+
+.maletas-bx .lote-item-ok {
   background-color: #eef8f2;
   border-left-color: #198754;
 }
-.maletas-bx .lote-item-top{
+
+.maletas-bx .lote-item-top {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.maletas-bx .lote-item-top .form-check-input{
+
+.maletas-bx .lote-item-top .form-check-input {
   width: 1.2em;
   height: 1.2em;
   margin: 0;
   flex-shrink: 0;
   cursor: pointer;
 }
-.maletas-bx .lote-item-top .form-check-input:checked{
+
+.maletas-bx .lote-item-top .form-check-input:checked {
   background-color: var(--black);
   border-color: var(--black);
 }
-.maletas-bx .lote-info{
+
+.maletas-bx .lote-info {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
-@media screen and (max-width: 575.98px){
-  .maletas-bx .lote-info{
+
+@media screen and (max-width: 575.98px) {
+  .maletas-bx .lote-info {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
   }
 }
-.maletas-bx .lote-codigo{
+
+.maletas-bx .lote-codigo {
   font-size: 1.1rem;
   color: var(--black);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
 }
-.maletas-bx .lote-aerolinea{
+
+.maletas-bx .lote-aerolinea {
   min-width: 0;
   color: #6e6e6e;
   font-size: 14px;
 }
-.maletas-bx .lote-estado{
+
+.maletas-bx .lote-estado {
   font-size: 1.1rem;
   font-weight: bold;
 }
-.maletas-bx .lote-quitar{
+
+.maletas-bx .lote-quitar {
   margin-left: auto;
   padding: 2px 8px;
   border: none;
@@ -2117,29 +2176,34 @@ header {
   font-size: 1.1rem;
   line-height: 1;
 }
-.maletas-bx .lote-quitar:hover{
+
+.maletas-bx .lote-quitar:hover {
   color: #dc3545;
 }
-.maletas-bx .lote-item-campos{
+
+.maletas-bx .lote-item-campos {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
   align-items: center;
 }
-.maletas-bx .lote-item-campos.lote-detalle{
+
+.maletas-bx .lote-item-campos.lote-detalle {
   gap: 6px 16px;
   color: #6e6e6e;
   font-size: 14px;
 }
-.maletas-bx form .lote-item-campos select{
+
+.maletas-bx form .lote-item-campos select {
   width: auto;
   max-width: 100%;
   height: 36px;
   padding: 4px 32px 4px 10px;
   font-size: 14px;
 }
-.maletas-bx .lote-vuelo{
+
+.maletas-bx .lote-vuelo {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2153,31 +2217,41 @@ header {
   font-size: 14px;
   text-align: left;
 }
-.maletas-bx .lote-vuelo.sin-vuelo{
+
+.maletas-bx .lote-vuelo.sin-vuelo {
   border-color: var(--yellow);
   background-color: var(--yellow);
 }
-.maletas-bx .lote-mensaje{
+
+.maletas-bx .lote-mensaje {
   margin-top: 6px;
   color: #dc3545;
   font-size: 13px;
 }
+
 .maletas-bx .lote-urgencia-alta,
-.maletas-bx .lote-urgencia-salio{
+.maletas-bx .lote-urgencia-salio {
   color: #dc3545;
   font-weight: bold;
 }
-.maletas-bx .lote-urgencia-media{
+
+.maletas-bx .lote-urgencia-media {
   color: #b58100;
   font-weight: bold;
 }
 
+.maletas-bx .lote-urgencia-baja {
+  color: #198754;
+  font-weight: bold;
+}
+
 /* Acciones */
-.maletas-bx .lote-acciones{
+.maletas-bx .lote-acciones {
   display: flex;
   gap: 10px;
 }
-.maletas-bx form .lote-limpiar{
+
+.maletas-bx form .lote-limpiar {
   flex-shrink: 0;
   height: 50px;
   padding: 0 18px;
@@ -2187,28 +2261,33 @@ header {
   color: var(--black);
   white-space: nowrap;
 }
-.maletas-bx form .lote-limpiar:disabled{
+
+.maletas-bx form .lote-limpiar:disabled {
   border-color: #bbb;
   color: #bbb;
 }
-.maletas-bx form .lote-acciones button.registrar{
+
+.maletas-bx form .lote-acciones button.registrar {
   flex: 1;
   margin-top: 0;
 }
-.maletas-bx form .lote-acciones button.registrar:not(:disabled){
+
+.maletas-bx form .lote-acciones button.registrar:not(:disabled) {
   color: var(--yellow);
 }
 
 /* Seleccion rapida por aerolinea */
-.maletas-bx .lote-seleccion{
+.maletas-bx .lote-seleccion {
   padding: 12px 15px;
   border-radius: 10px;
   background-color: var(--white);
 }
-.maletas-bx .lote-seleccion[hidden]{
+
+.maletas-bx .lote-seleccion[hidden] {
   display: none;
 }
-.maletas-bx .lote-seleccion-cab{
+
+.maletas-bx .lote-seleccion-cab {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2216,12 +2295,14 @@ header {
   min-height: 24px;
   margin-bottom: 8px;
 }
-.maletas-bx .lote-seleccion-titulo{
+
+.maletas-bx .lote-seleccion-titulo {
   font-size: 13px;
   font-weight: 600;
   color: #6e6e6e;
 }
-.maletas-bx .lote-quitar-sel{
+
+.maletas-bx .lote-quitar-sel {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2233,22 +2314,27 @@ header {
   font-weight: 600;
   cursor: pointer;
 }
-.maletas-bx .lote-quitar-sel[hidden]{
+
+.maletas-bx .lote-quitar-sel[hidden] {
   display: none;
 }
-.maletas-bx .lote-quitar-sel:disabled{
+
+.maletas-bx .lote-quitar-sel:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.maletas-bx .lote-chips-wrap{
+
+.maletas-bx .lote-chips-wrap {
   position: relative;
 }
-.maletas-bx .lote-chips{
+
+.maletas-bx .lote-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.maletas-bx .lote-chip{
+
+.maletas-bx .lote-chip {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -2268,38 +2354,46 @@ header {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.maletas-bx .lote-chip:hover{
+
+.maletas-bx .lote-chip:hover {
   background-color: #fff6d6;
 }
-.maletas-bx .lote-chip.activo{
+
+.maletas-bx .lote-chip.activo {
   background-color: var(--black);
   color: var(--yellow);
 }
-.maletas-bx .lote-chip:focus-visible{
+
+.maletas-bx .lote-chip:focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: 2px;
 }
-.maletas-bx .lote-chip:disabled{
+
+.maletas-bx .lote-chip:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
 /* Nombres largos de aerolinea: se cortan con "..." y el nombre completo queda en el title */
-.maletas-bx .lote-chip-texto{
+.maletas-bx .lote-chip-texto {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 180px;
 }
-.maletas-bx .lote-chip-n{
+
+.maletas-bx .lote-chip-n {
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 700;
   color: #9b9a9a;
   font-variant-numeric: tabular-nums;
 }
-.maletas-bx .lote-chip.activo .lote-chip-n{
+
+.maletas-bx .lote-chip.activo .lote-chip-n {
   color: var(--white);
 }
-.maletas-bx .lote-chips-vacio{
+
+.maletas-bx .lote-chips-vacio {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2307,7 +2401,8 @@ header {
   font-size: 13px;
   color: #198754;
 }
-.maletas-bx .lote-seleccion-opciones{
+
+.maletas-bx .lote-seleccion-opciones {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
@@ -2315,7 +2410,8 @@ header {
   padding-top: 10px;
   border-top: 1px solid #ececec;
 }
-.maletas-bx .lote-ayuda{
+
+.maletas-bx .lote-ayuda {
   margin: 10px 0 0;
   padding: 8px 10px;
   border-left: 3px solid var(--yellow);
@@ -2325,51 +2421,60 @@ header {
   line-height: 1.4;
   color: #4a4a4a;
 }
-.maletas-bx .lote-ayuda:empty{
+
+.maletas-bx .lote-ayuda:empty {
   display: none;
 }
 
 /* Celular: las pills bajan a la siguiente linea cuando no caben */
-@media screen and (max-width: 575.98px){
-  .maletas-bx .lote-seleccion{
+@media screen and (max-width: 575.98px) {
+  .maletas-bx .lote-seleccion {
     padding: 12px 12px 4px;
   }
-  .maletas-bx .lote-chip-texto{
+
+  .maletas-bx .lote-chip-texto {
     max-width: 140px;
   }
-  .maletas-bx .lote-quitar-sel{
+
+  .maletas-bx .lote-quitar-sel {
     min-height: 40px;
     margin: -8px 0;
   }
+
   /* Interruptores como lista de ajustes: texto a la izquierda, interruptor a la derecha */
-  .maletas-bx .lote-seleccion-opciones{
+  .maletas-bx .lote-seleccion-opciones {
     flex-direction: column;
     gap: 0;
     padding-top: 0;
   }
-  .maletas-bx .lote-seleccion-opciones .lote-switch{
+
+  .maletas-bx .lote-seleccion-opciones .lote-switch {
     justify-content: space-between;
     min-height: 44px;
     font-size: 14px;
   }
-  .maletas-bx .lote-seleccion-opciones .lote-switch + .lote-switch{
+
+  .maletas-bx .lote-seleccion-opciones .lote-switch+.lote-switch {
     border-top: 1px solid #f3f3f3;
   }
-  .maletas-bx .lote-seleccion-opciones .lote-switch label{
+
+  .maletas-bx .lote-seleccion-opciones .lote-switch label {
     order: -1;
     flex: 1;
     padding: 10px 0;
   }
-  .maletas-bx .lote-seleccion-opciones .lote-switch .form-check-input{
+
+  .maletas-bx .lote-seleccion-opciones .lote-switch .form-check-input {
     flex-shrink: 0;
   }
-  .maletas-bx .lote-ayuda{
+
+  .maletas-bx .lote-ayuda {
     margin-bottom: 8px;
   }
 }
 
 /* Lista agrupada por aerolinea */
-.maletas-bx .lote-grupo-cab{
+.maletas-bx .lote-grupo-cab {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -2380,7 +2485,8 @@ header {
   background-color: var(--black);
   color: var(--white);
 }
-.maletas-bx .lote-grupo-cab .form-check-input{
+
+.maletas-bx .lote-grupo-cab .form-check-input {
   width: 1.2em;
   height: 1.2em;
   margin: 0;
@@ -2389,29 +2495,34 @@ header {
   border: 2px solid var(--white);
   background-color: transparent;
 }
+
 /* La marca de Bootstrap es blanca: se deja el fondo negro del encabezado para que se vea */
 .maletas-bx .lote-grupo-cab .form-check-input:checked,
-.maletas-bx .lote-grupo-cab .form-check-input:indeterminate{
+.maletas-bx .lote-grupo-cab .form-check-input:indeterminate {
   background-color: transparent;
   border-color: var(--yellow);
 }
-.maletas-bx .lote-grupo-info{
+
+.maletas-bx .lote-grupo-info {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-width: 0;
 }
-.maletas-bx .lote-grupo-info strong{
+
+.maletas-bx .lote-grupo-info strong {
   color: var(--yellow);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.maletas-bx .lote-grupo-info span{
+
+.maletas-bx .lote-grupo-info span {
   font-size: 13px;
   color: #cfcfcf;
 }
-.maletas-bx .lote-grupo-asignar{
+
+.maletas-bx .lote-grupo-asignar {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -2426,30 +2537,35 @@ header {
   font-weight: 600;
   cursor: pointer;
 }
-.maletas-bx .lote-grupo-asignar:disabled{
+
+.maletas-bx .lote-grupo-asignar:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.maletas-bx .lote-grupo-nota{
+
+.maletas-bx .lote-grupo-nota {
   flex-shrink: 0;
   font-size: 13px;
   color: #cfcfcf;
 }
-@media screen and (max-width: 575.98px){
-  .maletas-bx .lote-grupo-cab{
+
+@media screen and (max-width: 575.98px) {
+  .maletas-bx .lote-grupo-cab {
     padding: 10px 12px;
   }
-  .maletas-bx .lote-grupo-cab .form-check-input{
+
+  .maletas-bx .lote-grupo-cab .form-check-input {
     width: 1.4em;
     height: 1.4em;
   }
-  .maletas-bx .lote-grupo-asignar{
+
+  .maletas-bx .lote-grupo-asignar {
     min-height: 44px;
   }
 }
 
 /* Modal de vuelos: paso actual al asignar varias aerolineas seguidas */
-.vuelo-modal .vuelo-pasos{
+.vuelo-modal .vuelo-pasos {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2460,10 +2576,12 @@ header {
   font-size: 14px;
   font-weight: 600;
 }
-.vuelo-modal .vuelo-pasos[hidden]{
+
+.vuelo-modal .vuelo-pasos[hidden] {
   display: none;
 }
-.vuelo-modal .vuelo-pasos button{
+
+.vuelo-modal .vuelo-pasos button {
   padding: 6px 12px;
   border: 1px solid var(--black);
   border-radius: 5px;
@@ -2474,45 +2592,53 @@ header {
 }
 
 /* Modal de vuelos */
-.vuelo-modal .modal-content{
+.vuelo-modal .modal-content {
   border: none;
   border-radius: 15px;
   overflow: hidden;
   font-family: 'Exo 2';
 }
-.vuelo-modal .modal-content *:not(i){
+
+.vuelo-modal .modal-content *:not(i) {
   font-family: 'Exo 2';
 }
-.vuelo-modal .modal-header{
+
+.vuelo-modal .modal-header {
   align-items: flex-start;
   padding: 18px 20px;
   border-bottom: 3px solid var(--yellow);
   background-color: var(--black);
   color: var(--yellow);
 }
-.vuelo-modal .modal-title{
+
+.vuelo-modal .modal-title {
   font-size: 1.3rem;
   font-weight: 600;
 }
-.vuelo-modal .modal-title i{
+
+.vuelo-modal .modal-title i {
   margin-right: 6px;
 }
-.vuelo-modal .vuelo-para{
+
+.vuelo-modal .vuelo-para {
   margin-top: 4px;
   color: var(--white);
   font-size: 14px;
 }
-.vuelo-modal .vuelo-buscador{
+
+.vuelo-modal .vuelo-buscador {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 20px;
   background-color: #e3e3e3;
 }
-.vuelo-modal .vuelo-buscador i{
+
+.vuelo-modal .vuelo-buscador i {
   color: #6e6e6e;
 }
-.vuelo-modal .vuelo-buscador input{
+
+.vuelo-modal .vuelo-buscador input {
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -2521,20 +2647,24 @@ header {
   border-radius: 5px;
   background-color: var(--white);
 }
-.vuelo-modal .vuelo-buscador input:focus{
+
+.vuelo-modal .vuelo-buscador input:focus {
   outline: none;
   border-color: var(--black);
   box-shadow: 0 0 0 3px rgba(255, 211, 68, 0.5);
 }
-.vuelo-modal .modal-body{
+
+.vuelo-modal .modal-body {
   padding: 0;
   background-color: #f4f4f4;
 }
-.vuelo-lista{
+
+.vuelo-lista {
   display: flex;
   flex-direction: column;
 }
-.vuelo-lista .vuelo-opcion{
+
+.vuelo-lista .vuelo-opcion {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -2548,17 +2678,20 @@ header {
   text-align: left;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+
 .vuelo-lista .vuelo-opcion:hover,
-.vuelo-lista .vuelo-opcion:focus-visible{
+.vuelo-lista .vuelo-opcion:focus-visible {
   outline: none;
   border-left-color: var(--yellow);
   background-color: #fff9e3;
 }
-.vuelo-lista .vuelo-opcion.activo{
+
+.vuelo-lista .vuelo-opcion.activo {
   border-left-color: var(--black);
   background-color: #fff3c4;
 }
-.vuelo-lista .vuelo-hora{
+
+.vuelo-lista .vuelo-hora {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2569,50 +2702,60 @@ header {
   background-color: var(--black);
   color: var(--yellow);
 }
-.vuelo-lista .vuelo-hora strong{
+
+.vuelo-lista .vuelo-hora strong {
   font-size: 1.15rem;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.vuelo-lista .vuelo-programada{
+
+.vuelo-lista .vuelo-programada {
   color: #bdbdbd;
   font-size: 11px;
   text-decoration: line-through;
 }
-.vuelo-lista .vuelo-info{
+
+.vuelo-lista .vuelo-info {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
 }
-.vuelo-lista .vuelo-numero{
+
+.vuelo-lista .vuelo-numero {
   font-size: 1.05rem;
   font-weight: 700;
 }
-.vuelo-lista .vuelo-destino{
+
+.vuelo-lista .vuelo-destino {
   color: #444;
 }
-.vuelo-lista .vuelo-etiquetas{
+
+.vuelo-lista .vuelo-etiquetas {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 6px;
   margin-top: 4px;
 }
-.vuelo-lista .vuelo-etiquetas span{
+
+.vuelo-lista .vuelo-etiquetas span {
   padding: 1px 8px;
   border-radius: 10px;
   background-color: #ececec;
   color: #555;
   font-size: 12px;
 }
-.vuelo-lista .vuelo-flecha{
+
+.vuelo-lista .vuelo-flecha {
   flex-shrink: 0;
   color: #9b9a9a;
 }
-.vuelo-lista .vuelo-opcion.activo .vuelo-flecha{
+
+.vuelo-lista .vuelo-opcion.activo .vuelo-flecha {
   color: var(--black);
 }
-.vuelo-lista .vuelo-estado{
+
+.vuelo-lista .vuelo-estado {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2621,29 +2764,35 @@ header {
   color: #6e6e6e;
   text-align: center;
 }
-.vuelo-lista .vuelo-estado i{
+
+.vuelo-lista .vuelo-estado i {
   margin-bottom: 6px;
   font-size: 1.8rem;
   color: #9b9a9a;
 }
-.vuelo-lista .vuelo-estado strong{
+
+.vuelo-lista .vuelo-estado strong {
   color: var(--black);
 }
-.vuelo-modal .vuelo-manual{
+
+.vuelo-modal .vuelo-manual {
   padding: 14px 20px 18px;
   border-top: 1px solid #d6d6d6;
   background-color: #e3e3e3;
 }
-.vuelo-modal .vuelo-manual label{
+
+.vuelo-modal .vuelo-manual label {
   display: block;
   margin-bottom: 6px;
   color: var(--black);
 }
-.vuelo-modal .vuelo-manual-campos{
+
+.vuelo-modal .vuelo-manual-campos {
   display: flex;
   gap: 8px;
 }
-.vuelo-modal .vuelo-manual-campos input{
+
+.vuelo-modal .vuelo-manual-campos input {
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -2651,15 +2800,18 @@ header {
   border: 1px solid #cfcfcf;
   border-radius: 5px;
 }
-.vuelo-modal .vuelo-manual-campos input:not(:placeholder-shown){
+
+.vuelo-modal .vuelo-manual-campos input:not(:placeholder-shown) {
   text-transform: uppercase;
 }
-.vuelo-modal .vuelo-manual-campos input:focus{
+
+.vuelo-modal .vuelo-manual-campos input:focus {
   outline: none;
   border-color: var(--black);
   box-shadow: 0 0 0 3px rgba(255, 211, 68, 0.5);
 }
-.vuelo-modal .vuelo-manual-campos button{
+
+.vuelo-modal .vuelo-manual-campos button {
   flex-shrink: 0;
   height: 44px;
   padding: 0 18px;
@@ -2669,24 +2821,27 @@ header {
   color: var(--yellow);
   font-weight: 600;
 }
-.vuelo-modal .vuelo-manual small{
+
+.vuelo-modal .vuelo-manual small {
   display: block;
   margin-top: 6px;
   color: #6e6e6e;
 }
-@media screen and (max-width: 576px){
-  .maletas-bx .lote-toolbar .lote-boton{
+
+@media screen and (max-width: 576px) {
+  .maletas-bx .lote-toolbar .lote-boton {
     margin-left: 0;
     width: 100%;
     justify-content: center;
   }
 }
-.maletas-bx .lote-resumen-wrap:not(:empty){
+
+.maletas-bx .lote-resumen-wrap:not(:empty) {
   margin-top: 1rem;
 }
 
 /* Pantalla de carga del envio por lotes */
-.lote-cargando{
+.lote-cargando {
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -2696,21 +2851,26 @@ header {
   padding: 20px;
   background-color: rgba(0, 0, 0, 0.75);
 }
-.lote-cargando:not(.mostrar){
+
+.lote-cargando:not(.mostrar) {
   display: none;
 }
-.lote-cargando.mostrar{
+
+.lote-cargando.mostrar {
   animation: lote-aparecer 0.2s ease-out;
 }
-@keyframes lote-aparecer{
-  from{
+
+@keyframes lote-aparecer {
+  from {
     opacity: 0;
   }
 }
-body.lote-cargando-abierto{
+
+body.lote-cargando-abierto {
   overflow: hidden;
 }
-.lote-cargando-caja{
+
+.lote-cargando-caja {
   width: 100%;
   max-width: 380px;
   padding: 30px 25px;
@@ -2720,11 +2880,13 @@ body.lote-cargando-abierto{
   text-align: center;
   font-family: 'Exo 2';
 }
+
 /* Sin tocar los <i>: si no, pierden la fuente de Font Awesome y el icono no se ve */
-.lote-cargando-caja *:not(i){
+.lote-cargando-caja *:not(i) {
   font-family: 'Exo 2';
 }
-.lote-cargando-spinner{
+
+.lote-cargando-spinner {
   width: 56px;
   height: 56px;
   margin: 0 auto 18px;
@@ -2733,28 +2895,33 @@ body.lote-cargando-abierto{
   border-radius: 50%;
   animation: lote-girar 0.9s linear infinite;
 }
-@keyframes lote-girar{
-  to{
+
+@keyframes lote-girar {
+  to {
     transform: rotate(360deg);
   }
 }
-.lote-cargando-caja h3{
+
+.lote-cargando-caja h3 {
   margin: 0 0 6px;
   color: var(--yellow);
   font-size: 1.4rem;
   font-weight: 600;
 }
-.lote-cargando-progreso{
+
+.lote-cargando-progreso {
   margin: 0 0 12px;
   font-size: 1.05rem;
 }
-.lote-cargando-barra{
+
+.lote-cargando-barra {
   height: 8px;
   border-radius: 4px;
   background-color: #333;
   overflow: hidden;
 }
-.lote-cargando-barra span{
+
+.lote-cargando-barra span {
   display: block;
   width: 0;
   height: 100%;
@@ -2762,20 +2929,23 @@ body.lote-cargando-abierto{
   background-color: var(--yellow);
   transition: width 0.3s ease;
 }
-.lote-cargando-codigo{
+
+.lote-cargando-codigo {
   min-height: 20px;
   margin: 10px 0 0;
   color: #bdbdbd;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.lote-cargando-detalle{
+
+.lote-cargando-detalle {
   margin: 14px 0 0;
   color: #9b9a9a;
   font-size: 13px;
   line-height: 1.4;
 }
-.lote-cargando-pausa{
+
+.lote-cargando-pausa {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2789,10 +2959,12 @@ body.lote-cargando-abierto{
   line-height: 1.35;
   text-align: left;
 }
-.lote-cargando-pausa[hidden]{
+
+.lote-cargando-pausa[hidden] {
   display: none;
 }
-.lote-cargando-detener{
+
+.lote-cargando-detener {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2812,54 +2984,65 @@ body.lote-cargando-abierto{
   box-shadow: 0 4px 14px rgba(220, 53, 69, 0.35);
   transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
-.lote-cargando-detener i{
+
+.lote-cargando-detener i {
   font-size: 1.1em;
 }
-.lote-cargando-detener:hover:not(:disabled){
+
+.lote-cargando-detener:hover:not(:disabled) {
   background-color: #bb2d3b;
   box-shadow: 0 6px 18px rgba(220, 53, 69, 0.45);
 }
-.lote-cargando-detener:active:not(:disabled){
+
+.lote-cargando-detener:active:not(:disabled) {
   transform: scale(0.98);
 }
-.lote-cargando-detener:focus-visible{
+
+.lote-cargando-detener:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
+
 /* Mientras termina la maleta en curso: rojo apagado y el icono gira */
-.lote-cargando-detener:disabled{
+.lote-cargando-detener:disabled {
   background-color: #5c1f26;
   color: #f1aeb5;
   box-shadow: none;
   cursor: wait;
 }
-.lote-cargando-detener:disabled i{
+
+.lote-cargando-detener:disabled i {
   animation: lote-girar 1.2s linear infinite;
 }
-.lote-cargando-detener:disabled i::before{
+
+.lote-cargando-detener:disabled i::before {
   content: "\f110";
 }
-@media (prefers-reduced-motion: reduce){
-  .lote-cargando-spinner{
+
+@media (prefers-reduced-motion: reduce) {
+  .lote-cargando-spinner {
     animation-duration: 2.5s;
   }
-  .lote-cargando.mostrar{
+
+  .lote-cargando.mostrar {
     animation: none;
   }
-  .lote-cargando-barra span{
+
+  .lote-cargando-barra span {
     transition: none;
   }
 }
 
 /* Resumen de alertas en el panel de informacion */
-.div-dashboard.alertas-resumen{
+.div-dashboard.alertas-resumen {
   display: flex;
   align-items: center;
   gap: 20px;
   min-height: 0;
   padding: 18px 25px;
 }
-.alertas-resumen-icono{
+
+.alertas-resumen-icono {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2871,11 +3054,13 @@ body.lote-cargando-abierto{
   color: var(--black);
   font-size: 1.4rem;
 }
-.alertas-resumen-texto{
+
+.alertas-resumen-texto {
   flex: 1;
   min-width: 0;
 }
-.alertas-resumen-texto h2{
+
+.alertas-resumen-texto h2 {
   margin: 0 0 4px;
   padding: 0;
   min-height: 0;
@@ -2883,41 +3068,48 @@ body.lote-cargando-abierto{
   font-size: 1.25rem;
   color: var(--black);
 }
-.alertas-resumen-texto p{
+
+.alertas-resumen-texto p {
   margin: 0;
   color: #444;
 }
-.div-dashboard.alertas-resumen .btn{
+
+.div-dashboard.alertas-resumen .btn {
   flex-shrink: 0;
   white-space: nowrap;
 }
-@media screen and (max-width: 767.98px){
-  .div-dashboard.alertas-resumen{
+
+@media screen and (max-width: 767.98px) {
+  .div-dashboard.alertas-resumen {
     flex-wrap: wrap;
   }
-  .div-dashboard.alertas-resumen .btn{
+
+  .div-dashboard.alertas-resumen .btn {
     width: 100%;
   }
 }
 
 /* Modal de la camara: el video llena el espacio (antes tenia alto fijo y quedaban franjas negras) */
-.camara-modal .modal-content{
+.camara-modal .modal-content {
   overflow: hidden;
   border: none;
   border-radius: 15px;
   background-color: var(--black);
 }
-.camara-modal .modal-header{
+
+.camara-modal .modal-header {
   border-bottom: 0;
   background-color: var(--black);
   color: var(--yellow);
 }
-.camara-modal .modal-body{
+
+.camara-modal .modal-body {
   display: flex;
   padding: 0;
   background-color: var(--black);
 }
-.camara-modal .camara-visor{
+
+.camara-modal .camara-visor {
   position: relative;
   width: 100%;
   max-height: 70vh;
@@ -2925,23 +3117,27 @@ body.lote-cargando-abierto{
   overflow: hidden;
   background-color: var(--black);
 }
+
 /* Video que crea Quagga dentro del visor */
-.camara-modal .camara-visor video{
+.camara-modal .camara-visor video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 /* Los recuadros de depuracion de Quagga no coinciden con el video recortado: se ocultan */
-.camara-modal .camara-visor canvas{
+.camara-modal .camara-visor canvas {
   display: none;
 }
-.camara-modal .camara-visor.lectura-ok{
+
+.camara-modal .camara-visor.lectura-ok {
   outline: 6px solid #198754;
   outline-offset: -6px;
 }
+
 /* Guia para centrar el codigo: cuadrado, con solo las esquinas marcadas */
-.camara-guia{
+.camara-guia {
   --guia-color: var(--yellow);
   --guia-grosor: 4px;
   --guia-largo: 28px;
@@ -2964,7 +3160,8 @@ body.lote-cargando-abierto{
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
-.camara-guia span{
+
+.camara-guia span {
   position: absolute;
   top: -38px;
   left: 50%;
@@ -2976,32 +3173,37 @@ body.lote-cargando-abierto{
   font-size: 14px;
   white-space: nowrap;
 }
-@media screen and (max-width: 575.98px){
-  .camara-modal .modal-content{
+
+@media screen and (max-width: 575.98px) {
+  .camara-modal .modal-content {
     border-radius: 0;
   }
-  .camara-modal .modal-body{
+
+  .camara-modal .modal-body {
     flex: 1;
     min-height: 0;
   }
-  .camara-modal .camara-visor{
+
+  .camara-modal .camara-visor {
     height: 100%;
     max-height: none;
     aspect-ratio: auto;
   }
-  .camara-guia{
+
+  .camara-guia {
     width: 70%;
     height: auto;
   }
 }
 
 /* Botones de acciones del lote en pantallas pequenas */
-@media screen and (max-width: 575.98px){
-  .maletas-bx form .lote-acciones button.registrar{
+@media screen and (max-width: 575.98px) {
+  .maletas-bx form .lote-acciones button.registrar {
     height: 44px;
     font-size: 0.95rem;
   }
-  .maletas-bx form .lote-limpiar{
+
+  .maletas-bx form .lote-limpiar {
     height: 44px;
     padding: 0 12px;
     font-size: 0.85rem;
@@ -3009,10 +3211,11 @@ body.lote-cargando-abierto{
 }
 
 /* Resultado de cada lectura dentro del modal de la camara */
-.camara-modal .modal-body{
+.camara-modal .modal-body {
   position: relative;
 }
-.camara-estado{
+
+.camara-estado {
   position: absolute;
   left: 12px;
   right: 12px;
@@ -3027,30 +3230,36 @@ body.lote-cargando-abierto{
   line-height: 1.3;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
-.camara-estado.visible{
+
+.camara-estado.visible {
   display: flex;
 }
-.camara-estado i{
+
+.camara-estado i {
   flex-shrink: 0;
   font-size: 1.3rem;
 }
-.camara-estado.aviso-ok{
+
+.camara-estado.aviso-ok {
   border-left-color: #198754;
   background-color: #e6f4ec;
   color: #0f5132;
 }
-.camara-estado.aviso-error{
+
+.camara-estado.aviso-error {
   border-left-color: #dc3545;
   background-color: #fbe9eb;
   color: #842029;
 }
-.camara-modal .camara-footer{
+
+.camara-modal .camara-footer {
   justify-content: stretch;
   padding: 10px 12px;
   border-top: 0;
   background-color: var(--black);
 }
-.camara-modal .camara-listo{
+
+.camara-modal .camara-listo {
   flex: 1;
   height: 46px;
   border: none;
@@ -3062,20 +3271,22 @@ body.lote-cargando-abierto{
 }
 
 /* Fila de registro como pasos: conexion (No/Si), aerolinea de conexion y vuelo */
-.maletas-bx .lote-pasos{
+.maletas-bx .lote-pasos {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px 16px;
   margin-top: 10px;
 }
-.maletas-bx .lote-paso{
+
+.maletas-bx .lote-paso {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
-.maletas-bx .lote-paso-titulo{
+
+.maletas-bx .lote-paso-titulo {
   margin: 0;
   color: #6e6e6e;
   font-size: 12px;
@@ -3083,14 +3294,16 @@ body.lote-cargando-abierto{
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
-.maletas-bx .lote-sino{
+
+.maletas-bx .lote-sino {
   display: inline-flex;
   align-self: flex-start;
   overflow: hidden;
   border: 1px solid var(--black);
   border-radius: 5px;
 }
-.maletas-bx .lote-sino button{
+
+.maletas-bx .lote-sino button {
   min-width: 64px;
   height: 40px;
   padding: 0 16px;
@@ -3100,28 +3313,34 @@ body.lote-cargando-abierto{
   font-size: 15px;
   font-weight: 600;
 }
-.maletas-bx .lote-sino button + button{
+
+.maletas-bx .lote-sino button+button {
   border-left: 1px solid var(--black);
 }
-.maletas-bx .lote-sino button.activo{
+
+.maletas-bx .lote-sino button.activo {
   background-color: var(--black);
   color: var(--yellow);
 }
-.maletas-bx form .lote-paso select{
+
+.maletas-bx form .lote-paso select {
   width: auto;
   min-width: 220px;
   height: 40px;
   padding: 4px 32px 4px 10px;
   font-size: 15px;
 }
-.maletas-bx form .lote-paso select.pendiente{
+
+.maletas-bx form .lote-paso select.pendiente {
   border-color: var(--yellow);
   background-color: #fff9e3;
 }
-.maletas-bx .lote-paso-vuelo{
+
+.maletas-bx .lote-paso-vuelo {
   flex: 1 1 260px;
 }
-.maletas-bx .lote-pasos .lote-vuelo{
+
+.maletas-bx .lote-pasos .lote-vuelo {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -3134,37 +3353,44 @@ body.lote-cargando-abierto{
   color: var(--black);
   text-align: left;
 }
-.maletas-bx .lote-pasos .lote-vuelo i{
+
+.maletas-bx .lote-pasos .lote-vuelo i {
   flex-shrink: 0;
 }
-.maletas-bx .lote-vuelo-texto{
+
+.maletas-bx .lote-vuelo-texto {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
   line-height: 1.25;
 }
-.maletas-bx .lote-vuelo-texto strong{
+
+.maletas-bx .lote-vuelo-texto strong {
   font-size: 15px;
 }
-.maletas-bx .lote-vuelo-texto small{
+
+.maletas-bx .lote-vuelo-texto small {
   overflow: hidden;
   color: #555;
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.maletas-bx .lote-vuelo-cambiar{
+
+.maletas-bx .lote-vuelo-cambiar {
   flex-shrink: 0;
   color: #555;
   font-size: 13px;
   text-decoration: underline;
 }
-.maletas-bx .lote-pasos .lote-vuelo.sin-vuelo{
+
+.maletas-bx .lote-pasos .lote-vuelo.sin-vuelo {
   border-color: var(--yellow);
   background-color: var(--yellow);
 }
-.maletas-bx .lote-pasos .lote-vuelo:disabled{
+
+.maletas-bx .lote-pasos .lote-vuelo:disabled {
   border-color: #ddd;
   background-color: #eee;
   color: #888;
@@ -3172,104 +3398,125 @@ body.lote-cargando-abierto{
 }
 
 /* Celular: cada paso a todo el ancho y areas de toque grandes */
-@media screen and (max-width: 575.98px){
-  .maletas-bx .lote-item{
+@media screen and (max-width: 575.98px) {
+  .maletas-bx .lote-item {
     padding: 14px 12px;
   }
-  .maletas-bx .lote-item-top{
+
+  .maletas-bx .lote-item-top {
     gap: 10px;
     flex-wrap: nowrap;
     align-items: flex-start;
   }
+
   .maletas-bx .lote-item-top .lote-codigo,
   .maletas-bx .lote-item-top .form-check-input,
-  .maletas-bx .lote-item-top .lote-estado{
+  .maletas-bx .lote-item-top .lote-estado {
     flex-shrink: 0;
     margin-top: 2px;
   }
+
   /* El nombre largo de la aerolinea se parte en varias lineas sin empujar la X */
-  .maletas-bx .lote-item-top .lote-aerolinea{
+  .maletas-bx .lote-item-top .lote-aerolinea {
     flex: 1 1 auto;
     padding-top: 4px;
   }
-  .maletas-bx .lote-item-top .lote-quitar{
+
+  .maletas-bx .lote-item-top .lote-quitar {
     flex-shrink: 0;
     margin-top: -8px;
   }
-  .maletas-bx .lote-item-top .form-check-input{
+
+  .maletas-bx .lote-item-top .form-check-input {
     width: 1.4em;
     height: 1.4em;
   }
-  .maletas-bx .lote-codigo{
+
+  .maletas-bx .lote-codigo {
     font-size: 1.15rem;
   }
-  .maletas-bx .lote-quitar{
+
+  .maletas-bx .lote-quitar {
     width: 40px;
     height: 40px;
     margin-right: -8px;
     font-size: 1.25rem;
   }
-  .maletas-bx .lote-paso{
+
+  .maletas-bx .lote-paso {
     flex: 1 1 100%;
   }
-  .maletas-bx .lote-sino{
+
+  .maletas-bx .lote-sino {
     display: flex;
     align-self: stretch;
     width: 100%;
   }
-  .maletas-bx .lote-sino button{
+
+  .maletas-bx .lote-sino button {
     flex: 1;
     height: 48px;
     font-size: 16px;
   }
-  .maletas-bx form .lote-paso select{
+
+  .maletas-bx form .lote-paso select {
     width: 100%;
     min-width: 0;
     height: 48px;
     font-size: 16px;
   }
-  .maletas-bx .lote-pasos .lote-vuelo{
+
+  .maletas-bx .lote-pasos .lote-vuelo {
     min-height: 56px;
     padding: 8px 14px;
   }
-  .maletas-bx .lote-vuelo-texto strong{
+
+  .maletas-bx .lote-vuelo-texto strong {
     font-size: 16px;
   }
-  .maletas-bx .lote-vuelo-texto small{
+
+  .maletas-bx .lote-vuelo-texto small {
     white-space: normal;
   }
+
   /* Barra de vuelos */
-  .maletas-bx .lote-toolbar{
+  .maletas-bx .lote-toolbar {
     gap: 12px;
   }
-  .maletas-bx .lote-toolbar-titulo{
+
+  .maletas-bx .lote-toolbar-titulo {
     flex: 1 1 100%;
   }
-  .maletas-bx .lote-segmento{
+
+  .maletas-bx .lote-segmento {
     display: flex;
     width: 100%;
   }
-  .maletas-bx .lote-segmento label{
+
+  .maletas-bx .lote-segmento label {
     flex: 1;
     padding: 10px 8px;
     text-align: center;
   }
-  .maletas-bx .lote-toolbar .lote-boton{
+
+  .maletas-bx .lote-toolbar .lote-boton {
     min-height: 44px;
   }
+
   /* Detalle de vuelo en reclamar */
-  .maletas-bx .lote-item-campos.lote-detalle{
+  .maletas-bx .lote-item-campos.lote-detalle {
     gap: 4px 14px;
   }
 }
 
 /* Celular: la lista crece con la pagina (sin scroll dentro de otro scroll) y las acciones quedan fijas abajo */
-@media screen and (max-width: 575.98px){
-  .maletas-bx .lote-lista{
+@media screen and (max-width: 575.98px) {
+  .maletas-bx .lote-lista {
     max-height: none;
     overflow: visible;
   }
-  .maletas-bx .lote-acciones{
+
+  .maletas-bx .lote-acciones {
     position: sticky;
     bottom: 0;
     z-index: 5;
@@ -3279,26 +3526,31 @@ body.lote-cargando-abierto{
     background-color: #e3e3e3;
   }
 }
-@media screen and (max-width: 575.98px){
+
+@media screen and (max-width: 575.98px) {
+
   /* overflow-x: hidden convierte estos contenedores en scroll y rompe el sticky; clip recorta igual sin hacerlo */
   body:has(.maletas-bx .lote-lista),
-  body:has(.maletas-bx .lote-lista) #contenido_general{
+  body:has(.maletas-bx .lote-lista) #contenido_general {
     overflow-x: clip;
     overflow-y: visible;
   }
 }
 
 /* El indicador de estado va pegado al codigo de la maleta; el boton de quitar queda solo a la derecha */
-.maletas-bx .lote-item-top .form-check-input{
+.maletas-bx .lote-item-top .form-check-input {
   order: -1;
 }
-.maletas-bx .lote-item-top .lote-estado{
+
+.maletas-bx .lote-item-top .lote-estado {
   order: 1;
 }
-.maletas-bx .lote-item-top .lote-aerolinea{
+
+.maletas-bx .lote-item-top .lote-aerolinea {
   order: 2;
 }
-.maletas-bx .lote-item-top .lote-quitar{
+
+.maletas-bx .lote-item-top .lote-quitar {
   order: 3;
 }
 
@@ -3307,9 +3559,151 @@ body.lote-cargando-abierto{
 .maletas-bx a[href^="tel:"],
 .maletas-bx a[x-apple-data-detectors],
 .lote-cargando a[href^="tel:"],
-.lote-cargando a[x-apple-data-detectors]{
+.lote-cargando a[x-apple-data-detectors] {
   color: inherit !important;
   font: inherit !important;
   text-decoration: none !important;
   pointer-events: none;
+}
+
+/* Listado de maletas: color de la fila segun el tiempo restante (misma paleta de las pantallas publicas) */
+:root {
+  --rojo: #B3122A;
+  --rojo-barra: #FF4D5E;
+  --ambar: #FFB81C;
+  --ambar-barra: #FFD966;
+  --verde: #0B7A3B;
+  --verde-barra: #3DDC84;
+  --gris: #3A3F44;
+  --gris-barra: #8A9099;
+}
+
+.content-table .tabla-maletas {
+  --fondo: #fff;
+  --texto: #111;
+  --barra: transparent;
+  --linea: #ddd;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabla-maletas .urgente,
+.tabla-maletas .atencion,
+.tabla-maletas .atiempo,
+.tabla-maletas .inactivo {
+  --linea: rgba(255, 255, 255, .25);
+}
+
+.tabla-maletas .urgente {
+  --fondo: var(--rojo);
+  --texto: #fff;
+  --barra: var(--rojo-barra);
+}
+
+.tabla-maletas .atencion {
+  --fondo: var(--ambar);
+  --texto: #111;
+  --barra: var(--ambar-barra);
+}
+
+.tabla-maletas .atiempo {
+  --fondo: var(--verde);
+  --texto: #fff;
+  --barra: var(--verde-barra);
+}
+
+.tabla-maletas .inactivo {
+  --fondo: var(--gris);
+  --texto: #E6E6E6;
+  --barra: var(--gris-barra);
+}
+
+.tabla-maletas thead td {
+  vertical-align: middle;
+}
+
+.tabla-maletas tbody tr>td {
+  padding: 10px 8px;
+  background-color: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  color: var(--texto);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+/* 8px de barra en las filas y en el encabezado, para que el texto quede alineado */
+.tabla-maletas thead td:first-child {
+  padding-left: 18px;
+}
+
+.tabla-maletas tbody tr>td:first-child {
+  border-left: 8px solid var(--barra);
+  padding-left: 10px;
+}
+
+.tabla-maletas .codigo {
+  font-weight: 700;
+}
+
+.tabla-maletas .fecha,
+.tabla-maletas .acciones {
+  white-space: nowrap;
+}
+
+.tabla-maletas .secundario {
+  display: block;
+  font-size: 14px;
+}
+
+.tabla-maletas tbody tr>.tiempo-restante {
+  font-size: 1.1em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Debajo del tiempo: el listado comparte el ancho con el menu lateral */
+.tabla-maletas .etiqueta {
+  display: table;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: .75em;
+  font-weight: 800;
+}
+
+.tabla-maletas .urgente .etiqueta {
+  background-color: #fff;
+  color: var(--rojo);
+}
+
+.tabla-maletas .atencion .etiqueta {
+  background-color: #111;
+  color: var(--ambar);
+}
+
+.tabla-maletas .atiempo .etiqueta {
+  background-color: #fff;
+  color: var(--verde);
+}
+
+.tabla-maletas .inactivo .etiqueta {
+  border: 1px solid currentColor;
+  background-color: transparent;
+}
+
+/* Los botones y el icono de cambio de hora no se pierden sobre el color */
+.tabla-maletas tbody tr:not([class=""]) .btn-sm {
+  border: 1px solid #fff;
+}
+
+.tabla-maletas tbody tr:not([class=""]) .fa-clock {
+  color: inherit !important;
+}
+
+/* La ventana de eliminar esta dentro de la fila: no hereda sus estilos */
+.tabla-maletas .modal {
+  color: #212529;
+  font-weight: 400;
+  white-space: normal;
 }

@@ -285,7 +285,7 @@ header .header .logo {
   font-weight: 500;
 }
 
-.maletas-bx{
+.maletas-bx {
   padding: 100px 30px;
   border-radius: 30px;
   box-shadow: 0 0 15px 10px #00000010;
@@ -293,37 +293,41 @@ header .header .logo {
   font-family: 'Exo 2';
   margin: 100px 0;
 }
-.maletas-bx *:not(i){
+
+.maletas-bx *:not(i) {
   font-family: 'Exo 2';
 }
-.maletas-bx img{
+
+.maletas-bx img {
   max-width: 400px;
   min-width: 300px;
   width: 70%;
   margin-bottom: 20px;
 }
 
-.maletas-bx form h2{
+.maletas-bx form h2 {
   color: #094483;
   font-size: 40px;
   font-family: "Exo 2";
 }
 
-.maletas-bx .bag-code-wrapper{
+.maletas-bx .bag-code-wrapper {
   display: flex;
   align-items: center;
   border-radius: 5px;
   gap: 10px;
 }
 
-.maletas-bx .bag-code-wrapper input{
+.maletas-bx .bag-code-wrapper input {
   padding: 10px 15px;
   height: 50px;
 }
-.maletas-bx .bag-code-wrapper input:focus{
+
+.maletas-bx .bag-code-wrapper input:focus {
   outline: none;
 }
-.maletas-bx .bag-code-wrapper label{
+
+.maletas-bx .bag-code-wrapper label {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -335,7 +339,8 @@ header .header .logo {
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx .bag-code-wrapper button{
+
+.maletas-bx .bag-code-wrapper button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -344,26 +349,29 @@ header .header .logo {
   border-radius: 5px;
   background-color: #094483;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx .bag-code-bx p{
+
+.maletas-bx .bag-code-bx p {
   margin-top: 5px;
   color: #9b9a9a;
   line-height: 1;
   font-size: 12px;
 }
 
-.maletas-bx form input{
+.maletas-bx form input {
   padding: 10px 15px;
   height: 50px;
 }
-.maletas-bx form select{
+
+.maletas-bx form select {
   padding: 10px 15px;
   height: 50px;
 }
-.maletas-bx form button.registrar{
+
+.maletas-bx form button.registrar {
   padding: 10px 15px;
   height: 50px;
   display: flex;
@@ -374,17 +382,19 @@ header .header .logo {
   border-radius: 5px;
   background-color: #094483;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
 }
-.maletas-bx form button.registrar:disabled{
+
+.maletas-bx form button.registrar:disabled {
   background-color: #ccc;
   color: #FFF;
   cursor: not-allowed;
 
 }
-.maletas-bx .buttons a{
+
+.maletas-bx .buttons a {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -393,27 +403,29 @@ header .header .logo {
   border-radius: 5px;
   background-color: #033162;
   color: #FFF;
-  border:  none;
+  border: none;
   cursor: pointer;
   font-size: 1.2rem;
   text-decoration: none;
 }
-.maletas-bx .buttons a i{
+
+.maletas-bx .buttons a i {
   margin-right: 5px;
 }
 
 @media screen and (max-width: 980px) {
-  .maletas-bx img{
+  .maletas-bx img {
     max-width: 200px;
     min-width: 150px;
   }
-  .maletas-bx form button.registrar{
+
+  .maletas-bx form button.registrar {
     margin-top: 15px;
   }
 }
 
 /* Reclamo por lotes (/page/index/reclamos) */
-.maletas-bx .reclamo-consentimiento{
+.maletas-bx .reclamo-consentimiento {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -424,10 +436,12 @@ header .header .logo {
   color: #094483;
   font-size: 14px;
 }
-.maletas-bx .reclamo-consentimiento p{
+
+.maletas-bx .reclamo-consentimiento p {
   margin: 0;
 }
-.maletas-bx form button#reclamo-consentimiento{
+
+.maletas-bx form button#reclamo-consentimiento {
   flex-shrink: 0;
   padding: 8px 20px;
   border: none;
@@ -435,78 +449,94 @@ header .header .logo {
   background-color: #094483;
   color: #fff;
 }
-.maletas-bx .reclamo-aviso:empty{
+
+.maletas-bx .reclamo-aviso:empty {
   display: none;
 }
-.maletas-bx .reclamo-aviso{
+
+.maletas-bx .reclamo-aviso {
   margin-top: 15px;
   padding: 10px 15px;
   border-radius: 5px;
   font-size: 14px;
 }
-.maletas-bx .reclamo-aviso.aviso-ok{
+
+.maletas-bx .reclamo-aviso.aviso-ok {
   background-color: #eef8f2;
   color: #146c43;
 }
-.maletas-bx .reclamo-aviso.aviso-error{
+
+.maletas-bx .reclamo-aviso.aviso-error {
   background-color: #fdf0f1;
   color: #b02a37;
 }
-.maletas-bx .reclamo-lista{
+
+.maletas-bx .reclamo-lista {
   margin-top: 15px;
   max-height: 420px;
   overflow-y: auto;
   border: 1px solid #e3e3e3;
   border-radius: 5px;
 }
-.maletas-bx .reclamo-vacio{
+
+.maletas-bx .reclamo-vacio {
   margin: 0;
   padding: 20px 15px;
   color: #9b9a9a;
   text-align: center;
   font-size: 14px;
 }
-.maletas-bx .reclamo-item{
+
+.maletas-bx .reclamo-item {
   padding: 10px 15px;
   border-bottom: 1px solid #e3e3e3;
   border-left: 4px solid transparent;
 }
-.maletas-bx .reclamo-item:last-child{
+
+.maletas-bx .reclamo-item:last-child {
   border-bottom: none;
 }
-.maletas-bx .reclamo-item-error{
+
+.maletas-bx .reclamo-item-error {
   background-color: #fdf0f1;
   /* border-left-color: #dc3545; */
 }
-.maletas-bx .reclamo-item-ok{
+
+.maletas-bx .reclamo-item-ok {
   background-color: #eef8f2;
   /* border-left-color: #198754; */
 }
-.maletas-bx .reclamo-item-top{
+
+.maletas-bx .reclamo-item-top {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.maletas-bx .reclamo-info{
+
+.maletas-bx .reclamo-info {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
-.maletas-bx .reclamo-codigo{
+
+.maletas-bx .reclamo-codigo {
   font-size: 1.1rem;
   color: #094483;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
 }
-.maletas-bx .reclamo-aerolinea{
+
+.maletas-bx .reclamo-aerolinea {
   color: #6e6e6e;
   font-size: 14px;
 }
-.maletas-bx .reclamo-estado{
+
+.maletas-bx .reclamo-estado {
   font-size: 1.1rem;
 }
-.maletas-bx .reclamo-quitar{
+
+.maletas-bx .reclamo-quitar {
   margin-left: auto;
   padding: 2px 8px;
   border: none;
@@ -515,10 +545,12 @@ header .header .logo {
   font-size: 1.1rem;
   line-height: 1;
 }
-.maletas-bx .reclamo-quitar:hover{
+
+.maletas-bx .reclamo-quitar:hover {
   color: #dc3545;
 }
-.maletas-bx .reclamo-detalle{
+
+.maletas-bx .reclamo-detalle {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -526,21 +558,30 @@ header .header .logo {
   color: #6e6e6e;
   font-size: 14px;
 }
+
 .maletas-bx .reclamo-urgencia-alta,
-.maletas-bx .reclamo-urgencia-salio{
+.maletas-bx .reclamo-urgencia-salio {
   color: #dc3545;
   font-weight: bold;
 }
-.maletas-bx .reclamo-urgencia-media{
+
+.maletas-bx .reclamo-urgencia-media {
   color: #b8860b;
   font-weight: bold;
 }
-.maletas-bx .reclamo-mensaje{
+
+.maletas-bx .reclamo-urgencia-baja {
+  color: #198754;
+  font-weight: bold;
+}
+
+.maletas-bx .reclamo-mensaje {
   margin-top: 4px;
   color: #b02a37;
   font-size: 13px;
 }
-.maletas-bx form button.reclamo-limpiar{
+
+.maletas-bx form button.reclamo-limpiar {
   height: 50px;
   padding: 10px 20px;
   border: 1px solid #094483;
@@ -549,20 +590,24 @@ header .header .logo {
   color: #094483;
   font-size: 1.2rem;
 }
-.maletas-bx form button.reclamo-limpiar:disabled{
+
+.maletas-bx form button.reclamo-limpiar:disabled {
   border-color: #ccc;
   color: #ccc;
   cursor: not-allowed;
 }
-.maletas-bx form .reclamo-acciones button.registrar{
+
+.maletas-bx form .reclamo-acciones button.registrar {
   flex: 1;
   margin-top: 0;
 }
-.maletas-bx form .reclamo-acciones button.reclamo-limpiar{
+
+.maletas-bx form .reclamo-acciones button.reclamo-limpiar {
   flex-shrink: 0;
 }
+
 /* Detener el envio del lote */
-.maletas-bx form button.reclamo-detener{
+.maletas-bx form button.reclamo-detener {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -579,84 +624,102 @@ header .header .logo {
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
-.maletas-bx form button.reclamo-detener[hidden]{
+
+.maletas-bx form button.reclamo-detener[hidden] {
   display: none;
 }
-.maletas-bx form button.reclamo-detener:hover:not(:disabled){
+
+.maletas-bx form button.reclamo-detener:hover:not(:disabled) {
   background-color: #bb2d3b;
 }
-.maletas-bx form button.reclamo-detener:active:not(:disabled){
+
+.maletas-bx form button.reclamo-detener:active:not(:disabled) {
   transform: scale(0.98);
 }
-.maletas-bx form button.reclamo-detener:focus-visible{
+
+.maletas-bx form button.reclamo-detener:focus-visible {
   outline: 2px solid #094483;
   outline-offset: 2px;
 }
-.maletas-bx form button.reclamo-detener:disabled{
+
+.maletas-bx form button.reclamo-detener:disabled {
   background-color: #e8a1a8;
   cursor: wait;
 }
 
 /* Responsive del reclamo por lotes */
-@media screen and (max-width: 991.98px){
-  .maletas-bx.reclamo-bx{
+@media screen and (max-width: 991.98px) {
+  .maletas-bx.reclamo-bx {
     padding: 40px 24px;
     margin: 40px 0;
   }
-  .maletas-bx.reclamo-bx img{
+
+  .maletas-bx.reclamo-bx img {
     max-width: 160px;
     min-width: 0;
     width: 40%;
   }
-  .maletas-bx.reclamo-bx form h2{
+
+  .maletas-bx.reclamo-bx form h2 {
     font-size: 32px;
   }
 }
-@media screen and (max-width: 575.98px){
-  .maletas-bx.reclamo-bx{
+
+@media screen and (max-width: 575.98px) {
+  .maletas-bx.reclamo-bx {
     padding: 24px 12px;
     margin: 16px 0;
     border-radius: 20px;
   }
-  .maletas-bx.reclamo-bx img{
+
+  .maletas-bx.reclamo-bx img {
     max-width: 110px;
     margin-bottom: 12px;
   }
-  .maletas-bx.reclamo-bx form h2{
+
+  .maletas-bx.reclamo-bx form h2 {
     font-size: 26px;
     margin: 0;
   }
-  .maletas-bx.reclamo-bx .bag-code-wrapper{
+
+  .maletas-bx.reclamo-bx .bag-code-wrapper {
     gap: 6px;
   }
-  .maletas-bx.reclamo-bx .bag-code-wrapper input{
+
+  .maletas-bx.reclamo-bx .bag-code-wrapper input {
     flex: 1;
     min-width: 0;
   }
+
   .maletas-bx.reclamo-bx .bag-code-wrapper label,
-  .maletas-bx.reclamo-bx .bag-code-wrapper button{
+  .maletas-bx.reclamo-bx .bag-code-wrapper button {
     flex-shrink: 0;
   }
-  .maletas-bx .reclamo-consentimiento{
+
+  .maletas-bx .reclamo-consentimiento {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
   }
-  .maletas-bx .reclamo-item{
+
+  .maletas-bx .reclamo-item {
     padding: 10px 12px;
   }
-  .maletas-bx .reclamo-info{
+
+  .maletas-bx .reclamo-info {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
   }
-  .maletas-bx .reclamo-detalle{
+
+  .maletas-bx .reclamo-detalle {
     gap: 2px 12px;
     font-size: 13px;
   }
+
   .maletas-bx form .reclamo-acciones button.reclamo-limpiar,
   .maletas-bx form .reclamo-acciones button.reclamo-detener,
-  .maletas-bx form .reclamo-acciones button.registrar{
+  .maletas-bx form .reclamo-acciones button.registrar {
     height: 44px;
     padding: 8px 14px;
     font-size: 14px;
@@ -668,9 +731,124 @@ header .header .logo {
 .maletas-bx a[href^="tel:"],
 .maletas-bx a[x-apple-data-detectors],
 .lote-cargando a[href^="tel:"],
-.lote-cargando a[x-apple-data-detectors]{
+.lote-cargando a[x-apple-data-detectors] {
   color: inherit !important;
   font: inherit !important;
   text-decoration: none !important;
   pointer-events: none;
+}
+
+/* Pantallas de maletas no reclamadas: color de la fila segun el tiempo restante (claseFila en main.js) */
+:root {
+  --rojo: #B3122A;
+  --rojo-barra: #FF4D5E;
+  --ambar: #FFB81C;
+  --ambar-barra: #FFD966;
+  --verde: #0B7A3B;
+  --verde-barra: #3DDC84;
+  --gris: #3A3F44;
+  --gris-barra: #8A9099;
+}
+
+.tabla-pantalla {
+  --fondo: #fff;
+  --texto: #111;
+  --barra: transparent;
+  --linea: #ddd;
+  /* Con los bordes unidos la barra lateral se corta a la mitad */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabla-pantalla .urgente,
+.tabla-pantalla .atencion,
+.tabla-pantalla .atiempo,
+.tabla-pantalla .inactivo {
+  --linea: rgba(255, 255, 255, .25);
+}
+
+.tabla-pantalla .urgente {
+  --fondo: var(--rojo);
+  --texto: #fff;
+  --barra: var(--rojo-barra);
+}
+
+.tabla-pantalla .atencion {
+  --fondo: var(--ambar);
+  --texto: #111;
+  --barra: var(--ambar-barra);
+}
+
+.tabla-pantalla .atiempo {
+  --fondo: var(--verde);
+  --texto: #fff;
+  --barra: var(--verde-barra);
+}
+
+.tabla-pantalla .inactivo {
+  --fondo: var(--gris);
+  --texto: #E6E6E6;
+  --barra: var(--gris-barra);
+}
+
+.tabla-pantalla tbody td {
+  background-color: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  color: var(--texto);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 8px de barra + 12px de espacio: el texto queda alineado con el encabezado (20px) */
+.tabla-pantalla tbody td:first-child {
+  border-left: 8px solid var(--barra);
+  padding-left: 12px !important;
+}
+
+.tabla-pantalla tbody .tiempo-restante {
+  font-size: 1.1em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla-pantalla .etiqueta {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: .75em;
+  font-weight: 800;
+}
+
+.tabla-pantalla .urgente .etiqueta {
+  background-color: #fff;
+  color: var(--rojo);
+}
+
+.tabla-pantalla .atencion .etiqueta {
+  background-color: #111;
+  color: var(--ambar);
+}
+
+.tabla-pantalla .atiempo .etiqueta {
+  background-color: #fff;
+  color: var(--verde);
+}
+
+.tabla-pantalla .inactivo .etiqueta {
+  margin-left: 0;
+  border: 1px solid currentColor;
+  background-color: transparent;
+}
+
+/* Sobre el color, el estado y el logo van en fondo blanco para que se lean */
+.tabla-pantalla tbody tr:not([class=""]) .badge {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+.tabla-pantalla tbody tr:not([class=""]) img {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background-color: #fff;
 }

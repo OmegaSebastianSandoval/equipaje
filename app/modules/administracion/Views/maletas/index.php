@@ -274,20 +274,17 @@
       </div>
     </div>
     <div class="content-table table-responsive">
-      <table class=" table table-striped  table-hover table-administrator text-left">
+      <table class="table table-hover table-administrator tabla-maletas text-left">
         <thead>
           <tr>
             <td>Código</td>
             <td>Aerolínea</td>
-            <td>Aerolínea de conexión</td>
             <td>Estado</td>
-            <td>Fecha de ingreso</td>
-            <td>Fecha salida</td>
-            <td>Hora ingreso</td>
-            <td>Hora salida</td>
+            <td>Ingreso</td>
+            <td>Salida maleta</td>
             <td>Over</td>
             <td>Vuelo</td>
-            <td>Salida</td>
+            <td>Salida vuelo</td>
             <td>Tiempo restante</td>
             <td>Margen al registrar</td>
             <td width="100"></td>
@@ -300,22 +297,34 @@
             <?php
             $salida = $this->salidas[$id];
             $pendiente = $content->maleta_estado == '';
+            // El vuelo ya salio o fue cancelado: fila en gris. Los minutos de cada color estan en Core_Model_Vuelos
+            $inactiva = $pendiente && ($salida['urgencia'] == 'salio' || $salida['tiempo_restante'] == 'Cancelado');
+            $estilos = [
+              'alta' => ['urgente', 'URGENTE'],
+              'media' => ['atencion', 'PRÓXIMO'],
+              'baja' => ['atiempo', 'A TIEMPO'],
+            ];
             $claseFila = '';
-            if ($pendiente && in_array($salida['urgencia'], ['alta', 'salio'])) {
-              $claseFila = 'table-danger';
-            } elseif ($pendiente && $salida['urgencia'] == 'media') {
-              $claseFila = 'table-warning';
+            $etiqueta = '';
+            if ($inactiva) {
+              $claseFila = 'inactivo';
+              $etiqueta = mb_strtoupper($salida['tiempo_restante'], 'UTF-8');
+            } elseif ($pendiente && isset($estilos[$salida['urgencia']])) {
+              list($claseFila, $etiqueta) = $estilos[$salida['urgencia']];
             }
+            $conexion = $this->list_maleta_aerolinea[$content->maleta_aerolinea_conexion] ?? '';
             ?>
             <tr class="<?= $claseFila; ?>">
-              <td><?= $content->maleta_codigo; ?></td>
-              <td><?= $this->list_maleta_aerolinea[$content->maleta_aerolinea]; ?>
-              <td><?= $this->list_maleta_aerolinea[$content->maleta_aerolinea_conexion]; ?>
-              <td><?= $this->list_maleta_estado[$content->maleta_estado]; ?>
-              <td><?= $content->maleta_fingreso; ?></td>
-              <td><?= $content->maleta_fsalida; ?></td>
-              <td><?= $content->maleta_hingreso; ?></td>
-              <td><?= $content->maleta_hsalida; ?></td>
+              <td class="codigo"><?= $content->maleta_codigo; ?></td>
+              <td>
+                <?= $this->list_maleta_aerolinea[$content->maleta_aerolinea]; ?>
+                <?php if ($conexion != '') { ?>
+                  <span class="secundario">Conexión: <?= $conexion; ?></span>
+                <?php } ?>
+              </td>
+              <td><?= $this->list_maleta_estado[$content->maleta_estado]; ?></td>
+              <td class="fecha"><?= $content->maleta_fingreso; ?> <span class="secundario"><?= $content->maleta_hingreso; ?></span></td>
+              <td class="fecha"><?= $content->maleta_fsalida; ?> <span class="secundario"><?= $content->maleta_hsalida; ?></span></td>
               <td>
                 <?php echo $content->maleta_over_tipo;
                 $dataOver = [];
@@ -328,7 +337,7 @@
                 ?>
               </td>
               <td><?= $salida['vuelo']; ?></td>
-              <td>
+              <td class="fecha">
                 <?php if ($salida['salida_programada']) { ?>
                   <span data-bs-toggle="tooltip"
                     title="Programada: <?= $salida['salida_programada']; ?>"><?= $salida['salida']; ?> <i
@@ -337,12 +346,17 @@
                   <?= $salida['salida']; ?>
                 <?php } ?>
               </td>
-              <td><?= $pendiente ? $salida['tiempo_restante'] : ''; ?></td>
+              <td class="tiempo-restante">
+                <?= $pendiente && !$inactiva ? $salida['tiempo_restante'] : ''; ?>
+                <?php if ($etiqueta != '') { ?>
+                  <span class="etiqueta"><?= $etiqueta; ?></span>
+                <?php } ?>
+              </td>
               <td>
                 <?= $content->maleta_minutos_disponibles !== null ? Core_Model_Vuelos::formatoMinutos($content->maleta_minutos_disponibles) : ''; ?>
               </td>
               <td class="text-right">
-                <div>
+                <div class="acciones">
                   <?php if (Session::getInstance()->get('kt_login_level') == '1') { ?>
                     <a class="btn btn-azul btn-sm" href="<?php echo $this->route; ?>/manage?id=<?= $id ?>"
                       data-bs-toggle="tooltip" data-placement="top" title="Editar"><i class="fas fa-pen-alt"></i></a>

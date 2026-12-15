@@ -5,7 +5,7 @@
       <h2>Maletas no reclamadas</h2>
     </div> -->
     <div class="col-12 p-0">
-      <table class="table table-striped">
+      <table class="table tabla-pantalla">
         <thead>
           <tr>
             <th colspan="10" style="border-bottom: 0; padding: 0 !important;">
@@ -38,21 +38,7 @@
             <th scope="col">Over</th>
           </tr>
         </thead>
-        <tbody id="baggageTbodyOverUno">
-          <?php foreach ($this->maletas as $maleta): ?>
-            <tr>
-              <td><?= $maleta->maleta_codigo ?></td>
-              <?php if ($maleta->aerolinea_imagen != '') { ?>
-                <td><img src="/images/<?php echo $maleta->aerolinea_imagen ?>" alt=""></td>
-              <?php } else { ?>
-                <td><?= $maleta->aerolinea_nombre ?></td>
-              <?php } ?>
-              <td><?= $maleta->maleta_fingreso ?></td>
-              <td><?= $maleta->maleta_hingreso ?></td>
-              <td><?= $maleta->maleta_over_tipo ?></td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
+        <tbody id="baggageTbodyOverUno"></tbody>
       </table>
     </div>
   </div>
@@ -114,17 +100,3 @@
     font-size: 14px;
   }
 </style>
-<script>
-  // $(document).ready(function(){
-  //   setInterval(function(){
-  //     $.ajax({
-  //       url: '/page/index/getNoReclamadas',
-  //       mehtod: 'post',
-  //       dataType: 'json',
-  //       success: function(data){
-  //         $('table tbody').html(data.html);
-  //       }
-  //     })
-  //   }, 10000)
-  // })
-</script>

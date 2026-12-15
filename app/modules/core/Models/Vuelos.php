@@ -13,6 +13,14 @@ class Core_Model_Vuelos
    */
   const STATUS_CERRADOS = "'DEP','CAN'";
 
+  /**
+   * Colores por tiempo restante, iguales para todas las aerolineas:
+   * rojo con menos de MINUTOS_ROJO, verde con mas de MINUTOS_VERDE y amarillo entre los dos (incluidos).
+   * No tienen que ver con los minutos de alerta de la aerolinea, que solo definen cuando se le avisa.
+   */
+  const MINUTOS_ROJO = 40;
+  const MINUTOS_VERDE = 70;
+
   protected $_conn;
 
   public function __construct()
@@ -292,24 +300,12 @@ class Core_Model_Vuelos
   }
 
   /**
-   * Minutos de alerta que aplican a la maleta (0 = alerta desactivada para su aerolinea).
-   * @param object $maleta fila de maletas
-   * @param array $minutosPorAerolinea resultado de Administracion_Model_DbTable_Aerolineas::minutosAlerta()
-   * @return integer
-   */
-  public static function minutosAlerta($maleta, $minutosPorAerolinea)
-  {
-    return (int) ($minutosPorAerolinea[self::aerolineaEfectiva($maleta)] ?? 0);
-  }
-
-  /**
    * Datos de salida y urgencia de una maleta para las pantallas y el listado.
    * @param object $maleta fila de maletas
    * @param object|null $vuelo fila de vuelos (si la maleta tiene vuelo del XML)
-   * @param integer $alertaMinutos minutos de alerta de la aerolinea (0 = sin resaltado rojo/amarillo)
-   * @return array
+   * @return array 'urgencia': alta (rojo), media (amarillo), baja (verde), salio (rojo) o ninguna (sin color)
    */
-  public static function estadoSalida($maleta, $vuelo, $alertaMinutos)
+  public static function estadoSalida($maleta, $vuelo)
   {
     $res = [
       'vuelo' => '—',
@@ -348,12 +344,12 @@ class Core_Model_Vuelos
       $res['urgencia'] = 'salio';
     } else {
       $res['tiempo_restante'] = self::formatoMinutos($minutos);
-      if ($alertaMinutos <= 0) {
-        // Alerta desactivada para la aerolinea: sin resaltado
-      } elseif ($minutos < $alertaMinutos) {
+      if ($minutos < self::MINUTOS_ROJO) {
         $res['urgencia'] = 'alta';
-      } elseif ($minutos < $alertaMinutos * 2) {
+      } elseif ($minutos <= self::MINUTOS_VERDE) {
         $res['urgencia'] = 'media';
+      } else {
+        $res['urgencia'] = 'baja';
       }
     }
     return $res;

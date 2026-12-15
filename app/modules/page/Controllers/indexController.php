@@ -220,9 +220,7 @@ class Page_indexController extends Page_mainController
       $aerolineas[$value->aerolinea_codigo] = $value->aerolinea_nombre;
     }
     $vuelo = $maleta->maleta_vuelo_id ? (new Core_Model_Vuelos())->porIds([$maleta->maleta_vuelo_id])[$maleta->maleta_vuelo_id] ?? null : null;
-    $info = (new Administracion_Model_DbTable_Informacion())->getById(1);
-    $minutosPorAerolinea = (new Administracion_Model_DbTable_Aerolineas())->minutosAlerta($info->info_pagina_alerta_minutos);
-    $salida = Core_Model_Vuelos::estadoSalida($maleta, $vuelo, Core_Model_Vuelos::minutosAlerta($maleta, $minutosPorAerolinea));
+    $salida = Core_Model_Vuelos::estadoSalida($maleta, $vuelo);
     $aerolinea = $aerolineas[$maleta->maleta_aerolinea] ?? $maleta->maleta_aerolinea;
     if ($maleta->maleta_conexion == '1' && isset($aerolineas[$maleta->maleta_aerolinea_conexion])) {
       $aerolinea .= ' → ' . $aerolineas[$maleta->maleta_aerolinea_conexion];
@@ -264,9 +262,7 @@ class Page_indexController extends Page_mainController
 
   public function noreclamadasAction()
   {
-    $maletasModel = new Administracion_Model_DbTable_Maletas();
-    $maletas = $maletasModel->getList_maletas_aerolineas("maleta_estado = ''", "maleta_fingreso, maleta_codigo DESC");
-    $this->_view->maletas = $maletas;
+    // Las filas las carga main.js por AJAX
   }
   //  public function getNoReclamadasAction()
   //  {
@@ -309,21 +305,15 @@ class Page_indexController extends Page_mainController
   //*****************************************
   public function noreclamadasoverunoAction()
   {
-    $maletasModel = new Administracion_Model_DbTable_Maletas();
-    $maletas = $maletasModel->getList_maletas_aerolineas("maleta_over_tipo  = '1' AND maleta_estado = ''", "maleta_fingreso, maleta_codigo DESC");
-    $this->_view->maletas = $maletas;
+    // Las filas las carga main.js por AJAX
   }
   public function noreclamadasoverdosAction()
   {
-    $maletasModel = new Administracion_Model_DbTable_Maletas();
-    $maletas = $maletasModel->getList_maletas_aerolineas("maleta_over_tipo  = '2' AND maleta_estado = ''", "maleta_fingreso, maleta_codigo DESC");
-    $this->_view->maletas = $maletas;
+    // Las filas las carga main.js por AJAX
   }
   public function noreclamadasovertresAction()
   {
-    $maletasModel = new Administracion_Model_DbTable_Maletas();
-    $maletas = $maletasModel->getList_maletas_aerolineas("maleta_over_tipo  = '3' AND maleta_estado = ''", "maleta_fingreso, maleta_codigo DESC");
-    $this->_view->maletas = $maletas;
+    // Las filas las carga main.js por AJAX
   }
   public function getNoReclamadasOverUnoAction()
   {
@@ -359,7 +349,6 @@ class Page_indexController extends Page_mainController
     $vuelos = (new Core_Model_Vuelos())->porIds(array_map(function ($m) {
       return $m->maleta_vuelo_id;
     }, $maletas));
-    $minutosPorAerolinea = $aerolineasModal->minutosAlerta($this->_view->infopage->info_pagina_alerta_minutos);
     $conexiones = array();
 
     $response = array('status' => 'success', 'data' => array());
@@ -379,7 +368,7 @@ class Page_indexController extends Page_mainController
       $pendiente = $value->maleta_estado == '';
       if ($pendiente) {
         $value->maleta_estado = 'En espera';
-        $value->maleta_color = 'danger';
+        $value->maleta_color = 'secondary'; // neutro: el color de la fila ya indica la urgencia
       } else {
         $value->maleta_estado = 'Reclamada';
         $value->maleta_color = 'success';
@@ -403,7 +392,7 @@ class Page_indexController extends Page_mainController
         $tiempo_espera = 'menos de un minuto';
       }
 
-      $salida = Core_Model_Vuelos::estadoSalida($value, $vuelos[$value->maleta_vuelo_id] ?? null, Core_Model_Vuelos::minutosAlerta($value, $minutosPorAerolinea));
+      $salida = Core_Model_Vuelos::estadoSalida($value, $vuelos[$value->maleta_vuelo_id] ?? null);
 
       $response['data'][] = array(
         'maleta_codigo' => $value->maleta_codigo,

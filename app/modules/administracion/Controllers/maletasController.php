@@ -132,11 +132,9 @@ class Administracion_maletasController extends Administracion_mainController
     $vuelos = (new Core_Model_Vuelos())->porIds(array_map(function ($m) {
       return $m->maleta_vuelo_id;
     }, $this->_view->lists));
-    $info = (new Administracion_Model_DbTable_Informacion())->getById(1);
-    $minutosPorAerolinea = (new Administracion_Model_DbTable_Aerolineas())->minutosAlerta($info->info_pagina_alerta_minutos);
     $salidas = array();
     foreach ($this->_view->lists as $maleta) {
-      $salidas[$maleta->maleta_id] = Core_Model_Vuelos::estadoSalida($maleta, $vuelos[$maleta->maleta_vuelo_id] ?? null, Core_Model_Vuelos::minutosAlerta($maleta, $minutosPorAerolinea));
+      $salidas[$maleta->maleta_id] = Core_Model_Vuelos::estadoSalida($maleta, $vuelos[$maleta->maleta_vuelo_id] ?? null);
     }
     $this->_view->salidas = $salidas;
     $this->_view->csrf_section = $this->_csrf_section;
@@ -608,9 +606,7 @@ class Administracion_maletasController extends Administracion_mainController
     }
     $aerolineas = $this->getMaletaaerolinea();
     $vuelo = $maleta->maleta_vuelo_id ? (new Core_Model_Vuelos())->porIds([$maleta->maleta_vuelo_id])[$maleta->maleta_vuelo_id] ?? null : null;
-    $info = (new Administracion_Model_DbTable_Informacion())->getById(1);
-    $minutosPorAerolinea = (new Administracion_Model_DbTable_Aerolineas())->minutosAlerta($info->info_pagina_alerta_minutos);
-    $salida = Core_Model_Vuelos::estadoSalida($maleta, $vuelo, Core_Model_Vuelos::minutosAlerta($maleta, $minutosPorAerolinea));
+    $salida = Core_Model_Vuelos::estadoSalida($maleta, $vuelo);
     $aerolinea = $aerolineas[$maleta->maleta_aerolinea] ?? $maleta->maleta_aerolinea;
     if ($maleta->maleta_conexion == '1' && isset($aerolineas[$maleta->maleta_aerolinea_conexion])) {
       $aerolinea .= ' → ' . $aerolineas[$maleta->maleta_aerolinea_conexion];
