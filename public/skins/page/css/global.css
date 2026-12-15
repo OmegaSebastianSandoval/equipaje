@@ -738,102 +738,249 @@ header .header .logo {
   pointer-events: none;
 }
 
-/* Pantallas de maletas no reclamadas: color de la fila segun el tiempo restante (claseFila en main.js) */
-:root {
-  --rojo: #B3122A;
-  --rojo-barra: #FF4D5E;
-  --ambar: #FFB81C;
-  --ambar-barra: #FFD966;
-  --verde: #0B7A3B;
-  --verde-barra: #3DDC84;
+/* Pantallas de maletas no reclamadas (partials/pantalla.php). Todo va en em: escala con el ancho del televisor */
+.pantalla {
+  --amarillo: #ffb838;
+  font-size: clamp(12px, 1.15vw, 44px);
+  color: #2b3440;
 }
 
+.pantalla .punto {
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.pantalla-barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 4.2em;
+  padding: 0 1.2em;
+  border-bottom: 2px solid var(--amarillo);
+  background-color: #000;
+  color: #fff;
+}
+
+.pantalla-conexion {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+
+.pantalla-conexion .punto {
+  color: #12b76a;
+}
+
+.pantalla-conexion.sin-conexion .punto,
+.pantalla-conexion.sin-conexion strong {
+  color: var(--amarillo);
+}
+
+.pantalla-conexion > span:last-child,
+.pantalla-reloj span {
+  color: #b5bac1;
+  font-size: .85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pantalla-logo {
+  height: 3.6em;
+}
+
+.pantalla-reloj {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .8em;
+}
+
+.pantalla-reloj strong {
+  font-size: 2em;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pantalla-titulo {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding: .9em 1.2em .3em;
+  background-color: #000;
+  color: var(--amarillo);
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+.pantalla-tipo {
+  padding: .35em .8em;
+  border-radius: .4em;
+  background-color: var(--amarillo);
+  color: #000;
+  font-weight: 700;
+}
+
+.pantalla-contadores {
+  display: flex;
+  gap: .6em;
+  margin-left: auto;
+}
+
+.pantalla .contador {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .35em .8em;
+  border-radius: 2em;
+  background-color: #2b2d31;
+  color: #e4e6e9;
+  font-size: .88em;
+  font-weight: 600;
+}
+
+.pantalla .contador .punto {
+  width: .5em;
+  height: .5em;
+}
+
+.pantalla .contador-urgente {
+  background-color: #4a1217;
+  color: #ff8087;
+}
+
+.pantalla .contador-proximo {
+  background-color: #46300a;
+  color: #ffc05c;
+}
+
+/* Color de la fila segun el tiempo restante (claseFila en main.js) */
 .tabla-pantalla {
   --fondo: #fff;
-  --texto: #111;
+  --fuerte: #465160;
   --barra: transparent;
-  --linea: #ddd;
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
   /* Con los bordes unidos la barra lateral se corta a la mitad */
   border-collapse: separate;
   border-spacing: 0;
 }
 
-.tabla-pantalla .urgente,
-.tabla-pantalla .atencion,
-.tabla-pantalla .atiempo {
-  --linea: rgba(255, 255, 255, .25);
-}
-
 .tabla-pantalla .urgente {
-  --fondo: var(--rojo);
-  --texto: #fff;
-  --barra: var(--rojo-barra);
+  --fondo: #fde8e8;
+  --fuerte: #b91c1c;
+  --barra: #dc2626;
 }
 
 .tabla-pantalla .atencion {
-  --fondo: var(--ambar);
-  --texto: #111;
-  --barra: var(--ambar-barra);
+  --fondo: #fff0d6;
+  --fuerte: #8a4b08;
+  --barra: #f59a23;
 }
 
 .tabla-pantalla .atiempo {
-  --fondo: var(--verde);
-  --texto: #fff;
-  --barra: var(--verde-barra);
+  --fondo: #e1f3ea;
+  --fuerte: #05612f;
+  --barra: #0b8a43;
+}
+
+.tabla-pantalla thead th {
+  padding: .5em .4em .7em;
+  border: none;
+  background-color: #000;
+  color: var(--amarillo);
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  vertical-align: bottom;
 }
 
 .tabla-pantalla tbody td {
+  height: 3.3em;
+  padding: .3em .4em;
+  border-bottom: 1px solid rgba(0, 0, 0, .09);
   background-color: var(--fondo);
-  border-bottom: 1px solid var(--linea);
-  color: var(--texto);
+  color: inherit;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  vertical-align: middle;
 }
 
-/* 8px de barra + 12px de espacio: el texto queda alineado con el encabezado (20px) */
+/* La barra lateral mas el espacio suman 1.2em: el texto queda alineado con el encabezado */
+.tabla-pantalla thead th:first-child {
+  padding-left: 1.2em;
+}
+
 .tabla-pantalla tbody td:first-child {
-  border-left: 8px solid var(--barra);
-  padding-left: 12px !important;
+  padding-left: .85em;
+  border-left: .35em solid var(--barra);
+}
+
+.tabla-pantalla tbody img {
+  display: block;
+  max-width: 90%;
+  height: 2.4em;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: multiply;
+}
+
+.tabla-pantalla tbody .vuelo {
+  color: #111820;
+  font-weight: 700;
+}
+
+.tabla-pantalla tbody .vuelo-manual {
+  font-size: .8em;
+  overflow-wrap: anywhere;
 }
 
 .tabla-pantalla tbody .tiempo-restante {
-  font-size: 1.1em;
+  color: var(--fuerte);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .tabla-pantalla .etiqueta {
   display: inline-block;
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: .75em;
+  margin-left: .4em;
+  padding: .3em .7em;
+  border-radius: .4em;
+  background-color: var(--barra);
+  color: #fff;
+  font-size: .7em;
   font-weight: 800;
-}
-
-.tabla-pantalla .urgente .etiqueta {
-  background-color: #fff;
-  color: var(--rojo);
+  vertical-align: middle;
 }
 
 .tabla-pantalla .atencion .etiqueta {
-  background-color: #111;
-  color: var(--ambar);
+  color: #2b1a00;
 }
 
-.tabla-pantalla .atiempo .etiqueta {
-  background-color: #fff;
-  color: var(--verde);
+.tabla-pantalla .sin-dato {
+  color: #9aa1ab;
+  font-weight: 400;
 }
 
-/* Sobre el color, el estado y el logo van en fondo blanco para que se lean */
-.tabla-pantalla tbody tr:not([class=""]) .badge {
-  background-color: #fff !important;
-  color: #000 !important;
+.tabla-pantalla .estado {
+  display: inline-block;
+  padding: .35em .85em;
+  border: 1px solid #d5dae0;
+  border-radius: 2em;
+  background-color: #e9edf1;
+  color: #2b3440;
+  font-size: .82em;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.tabla-pantalla tbody tr:not([class=""]) img {
-  padding: 4px 8px;
-  border-radius: 5px;
-  background-color: #fff;
+.tabla-pantalla .estado-reclamada {
+  border-color: #a6e0bf;
+  background-color: #d0f2de;
+  color: #05612f;
 }

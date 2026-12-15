@@ -12,6 +12,12 @@ class Page_indexController extends Page_mainController
    */
   protected $maxLoteReclamo = 30;
 
+  /**
+   * Orden de las pantallas publicas segun la urgencia de Core_Model_Vuelos::estadoSalida.
+   * Las que ya salieron van despues de las que todavia se alcanzan a entregar.
+   */
+  const ORDEN_URGENCIA = ['alta' => 0, 'media' => 1, 'baja' => 2, 'salio' => 3, 'ninguna' => 4];
+
 
   // Función correspondiente a la vista index, vista principal del aplicativo
   public function indexAction()
@@ -352,6 +358,7 @@ class Page_indexController extends Page_mainController
     $conexiones = array();
 
     $response = array('status' => 'success', 'data' => array());
+    $orden = array();
 
     foreach ($maletas as $key => $value) {
       if ($value->maleta_conexion == '1') {
@@ -410,8 +417,20 @@ class Page_indexController extends Page_mainController
         'tiempo_restante' => $pendiente ? $salida['tiempo_restante'] : '—',
         // Solo se resaltan las maletas que siguen sin reclamar
         'urgencia' => $pendiente ? $salida['urgencia'] : 'ninguna',
+        'pendiente' => $pendiente,
       );
+      $orden[] = [
+        $pendiente ? self::ORDEN_URGENCIA[$salida['urgencia']] : count(self::ORDEN_URGENCIA),
+        $salida['minutos'] ?? 0,
+        count($orden), // empate: se conserva el orden de la consulta (hora de ingreso)
+      ];
     }
+
+    // Primero lo mas urgente; las reclamadas al final
+    asort($orden);
+    $response['data'] = array_map(function ($i) use ($response) {
+      return $response['data'][$i];
+    }, array_keys($orden));
 
     die(json_encode($response));
   }

@@ -3567,74 +3567,66 @@ body.lote-cargando-abierto {
 }
 
 /* Listado de maletas: color de la fila segun el tiempo restante (misma paleta de las pantallas publicas) */
-:root {
-  --rojo: #B3122A;
-  --rojo-barra: #FF4D5E;
-  --ambar: #FFB81C;
-  --ambar-barra: #FFD966;
-  --verde: #0B7A3B;
-  --verde-barra: #3DDC84;
-}
-
 .content-table .tabla-maletas {
   --fondo: #fff;
-  --texto: #111;
+  --fuerte: #465160;
   --barra: transparent;
-  --linea: #ddd;
   border-collapse: separate;
   border-spacing: 0;
 }
 
-.tabla-maletas .urgente,
-.tabla-maletas .atencion,
-.tabla-maletas .atiempo {
-  --linea: rgba(255, 255, 255, .25);
-}
-
 .tabla-maletas .urgente {
-  --fondo: var(--rojo);
-  --texto: #fff;
-  --barra: var(--rojo-barra);
+  --fondo: #fde8e8;
+  --fuerte: #b91c1c;
+  --barra: #dc2626;
 }
 
 .tabla-maletas .atencion {
-  --fondo: var(--ambar);
-  --texto: #111;
-  --barra: var(--ambar-barra);
+  --fondo: #fff0d6;
+  --fuerte: #8a4b08;
+  --barra: #f59a23;
 }
 
 .tabla-maletas .atiempo {
-  --fondo: var(--verde);
-  --texto: #fff;
-  --barra: var(--verde-barra);
+  --fondo: #e1f3ea;
+  --fuerte: #05612f;
+  --barra: #0b8a43;
 }
 
-.tabla-maletas thead td {
-  vertical-align: middle;
+.tabla-maletas thead tr>td {
+  padding: 12px 8px;
+  border: none;
+  background-color: #000;
+  color: #ffb838;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: bottom;
 }
 
 .tabla-maletas tbody tr>td {
   padding: 10px 8px;
   background-color: var(--fondo);
-  border-bottom: 1px solid var(--linea);
-  color: var(--texto);
+  border-bottom: 1px solid rgba(0, 0, 0, .09);
+  color: #2b3440;
   font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   vertical-align: middle;
 }
 
-/* 8px de barra en las filas y en el encabezado, para que el texto quede alineado */
-.tabla-maletas thead td:first-child {
+/* 6px de barra en las filas, para que el texto quede alineado con el encabezado */
+.tabla-maletas thead tr>td:first-child {
   padding-left: 18px;
 }
 
 .tabla-maletas tbody tr>td:first-child {
-  border-left: 8px solid var(--barra);
-  padding-left: 10px;
+  border-left: 6px solid var(--barra);
+  padding-left: 12px;
 }
 
-.tabla-maletas .codigo {
+.tabla-maletas tbody tr>.vuelo {
+  color: #111820;
   font-weight: 700;
 }
 
@@ -3645,11 +3637,13 @@ body.lote-cargando-abierto {
 
 .tabla-maletas .secundario {
   display: block;
+  color: #5b6675;
   font-size: 14px;
 }
 
 .tabla-maletas tbody tr>.tiempo-restante {
-  font-size: 1.1em;
+  color: var(--fuerte);
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -3657,34 +3651,41 @@ body.lote-cargando-abierto {
 /* Debajo del tiempo: el listado comparte el ancho con el menu lateral */
 .tabla-maletas .etiqueta {
   display: table;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: .75em;
+  margin-top: 2px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background-color: var(--barra);
+  color: #fff;
+  font-size: 11px;
   font-weight: 800;
-}
-
-.tabla-maletas .urgente .etiqueta {
-  background-color: #fff;
-  color: var(--rojo);
+  line-height: 1.2;
 }
 
 .tabla-maletas .atencion .etiqueta {
-  background-color: #111;
-  color: var(--ambar);
+  color: #2b1a00;
 }
 
-.tabla-maletas .atiempo .etiqueta {
-  background-color: #fff;
-  color: var(--verde);
+.tabla-maletas .sin-dato {
+  color: #9aa1ab;
+  font-weight: 400;
 }
 
-/* Los botones y el icono de cambio de hora no se pierden sobre el color */
-.tabla-maletas tbody tr:not([class=""]) .btn-sm {
-  border: 1px solid #fff;
+.tabla-maletas .estado {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #d5dae0;
+  border-radius: 20px;
+  background-color: #e9edf1;
+  color: #2b3440;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.tabla-maletas tbody tr:not([class=""]) .fa-clock {
-  color: inherit !important;
+.tabla-maletas .estado-reclamada {
+  border-color: #a6e0bf;
+  background-color: #d0f2de;
+  color: #05612f;
 }
 
 /* La ventana de eliminar esta dentro de la fila: no hereda sus estilos */

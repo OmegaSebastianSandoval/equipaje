@@ -5,6 +5,12 @@ const URGENCIAS = {
   baja: { clase: "atiempo", etiqueta: "A TIEMPO" },
 };
 
+const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+const MESES = [
+  "ene", "feb", "mar", "abr", "may", "jun",
+  "jul", "ago", "sep", "oct", "nov", "dic",
+];
+
 // El vuelo ya salio y la maleta sigue sin reclamar: en rojo, sin etiqueta
 function claseFila(item) {
   if (item.urgencia === "salio") {
@@ -13,11 +19,16 @@ function claseFila(item) {
   return URGENCIAS[item.urgencia] ? URGENCIAS[item.urgencia].clase : "";
 }
 
+// Las celdas sin dato van con un guion tenue
+function valorCelda(valor) {
+  return valor && valor !== "—" ? valor : '<span class="sin-dato">—</span>';
+}
+
 // Tiempo restante con su etiqueta (URGENTE, PRÓXIMO o A TIEMPO); "Salió" y "Cancelado" van sin etiqueta
 function tiempoRestante(item) {
   const urgencia = URGENCIAS[item.urgencia];
   return (
-    item.tiempo_restante +
+    valorCelda(item.tiempo_restante) +
     (urgencia ? ` <span class="etiqueta">${urgencia.etiqueta}</span>` : "")
   );
 }
@@ -32,12 +43,12 @@ $(document).ready(function () {
                 <tr class="${claseFila(item)}">
                     <td>${item.maleta_codigo}</td>
                     <td>${item.aerolinea_imagen ? `<img src="/images/${item.aerolinea_imagen}" alt="">` : item.aerolinea_nombre}</td>
-                    <td>${item.vuelo !== "—" ? `<strong>${item.vuelo}</strong>` : item.vuelo}</td>
-                    <td>${item.salida || "—"}</td>
+                    <td class="vuelo${item.vuelo.indexOf("Manual") === 0 ? " vuelo-manual" : ""}">${valorCelda(item.vuelo)}</td>
+                    <td>${valorCelda(item.salida)}</td>
                     <td class="tiempo-restante">${tiempoRestante(item)}</td>
-                    <td><h5><span class="badge text-bg-${item.maleta_color}">${item.maleta_estado}</span></h5></td>
+                    <td><span class="estado${item.pendiente ? "" : " estado-reclamada"}">${item.maleta_estado}</span></td>
                     <td>${item.tiempo_espera}</td>
-                    <td class="fecha">${item.maleta_fingreso}</td>
+                    <td>${item.maleta_fingreso}</td>
                     <td>${item.maleta_hingreso}</td>
                     ${esOver ? `<td>${item.maleta_over_tipo}</td>` : ""}
                 </tr>
@@ -51,6 +62,53 @@ $(document).ready(function () {
     }
     let maletas = [];
     let siguiente = 0; // primera maleta de la proxima pagina
+    let ultimaConsulta = null; // hora de la ultima consulta exitosa
+    let conectado = true;
+
+    function dosDigitos(numero) {
+      return String(numero).padStart(2, "0");
+    }
+
+    // Reloj en hora de Bogota (UTC-5 todo el año), sin depender de la zona horaria del televisor
+    function actualizarBarra() {
+      const ahora = new Date(Date.now() - 5 * 60 * 60 * 1000);
+      $("#pantallaFecha").text(
+        `${DIAS[ahora.getUTCDay()]} ${ahora.getUTCDate()} ${MESES[ahora.getUTCMonth()]}`,
+      );
+      $("#pantallaHora").text(
+        `${dosDigitos(ahora.getUTCHours())}:${dosDigitos(ahora.getUTCMinutes())}`,
+      );
+
+      $("#pantallaConexion").toggleClass("sin-conexion", !conectado);
+      if (!conectado || ultimaConsulta) {
+        $("#pantallaConexionEstado").text(conectado ? "En vivo" : "Sin conexión");
+      }
+      if (ultimaConsulta) {
+        const segundos = Math.max(
+          0,
+          Math.floor((Date.now() - ultimaConsulta) / 1000),
+        );
+        const hace =
+          segundos < 60 ? `${segundos} s` : `${Math.floor(segundos / 60)} min`;
+        $("#pantallaActualizado").text(`· actualizado hace ${hace}`);
+      }
+    }
+
+    // Cuenta toda la lista, no solo la pagina visible
+    function actualizarContadores() {
+      const contar = (condicion) => maletas.filter(condicion).length;
+      const urgentes = contar((item) => item.urgencia === "alta");
+      const proximos = contar((item) => item.urgencia === "media");
+      $("#contadorUrgentes").text(
+        `${urgentes} ${urgentes === 1 ? "urgente" : "urgentes"}`,
+      );
+      $("#contadorProximos").text(
+        `${proximos} ${proximos === 1 ? "próximo" : "próximos"}`,
+      );
+      $("#contadorEspera").text(
+        `${contar((item) => item.pendiente)} en espera`,
+      );
+    }
 
     function consultar() {
       $.ajax({
@@ -66,6 +124,10 @@ $(document).ready(function () {
           ) {
             maletas = response.data;
             siguiente = 0;
+            ultimaConsulta = Date.now();
+            conectado = true;
+            actualizarBarra();
+            actualizarContadores();
             mostrarPagina();
           } else {
             reintentar();
@@ -77,6 +139,8 @@ $(document).ready(function () {
 
     // Deja en pantalla lo ultimo que se mostro y vuelve a consultar
     function reintentar() {
+      conectado = false;
+      actualizarBarra();
       console.error(
         "Error consultando las maletas, se reintenta en " +
           intervalTime / 1000 +
@@ -108,6 +172,8 @@ $(document).ready(function () {
       );
     }
 
+    actualizarBarra();
+    setInterval(actualizarBarra, 1000);
     consultar();
   }
 

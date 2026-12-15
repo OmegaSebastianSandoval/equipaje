@@ -312,21 +312,28 @@
             } elseif ($pendiente && isset($estilos[$salida['urgencia']])) {
               list($claseFila, $etiqueta) = $estilos[$salida['urgencia']];
             }
+            $sinDato = '<span class="sin-dato">—</span>';
             $conexion = $this->list_maleta_aerolinea[$content->maleta_aerolinea_conexion] ?? '';
             ?>
             <tr class="<?= $claseFila; ?>">
-              <td class="codigo"><?= $content->maleta_codigo; ?></td>
+              <td><?= $content->maleta_codigo; ?></td>
               <td>
                 <?= $this->list_maleta_aerolinea[$content->maleta_aerolinea]; ?>
                 <?php if ($conexion != '') { ?>
                   <span class="secundario">Conexión: <?= $conexion; ?></span>
                 <?php } ?>
               </td>
-              <td><?= $this->list_maleta_estado[$content->maleta_estado]; ?></td>
+              <td><span class="estado<?= $pendiente ? '' : ' estado-reclamada'; ?>"><?= $this->list_maleta_estado[$content->maleta_estado]; ?></span></td>
               <td class="fecha"><?= $content->maleta_fingreso; ?> <span class="secundario"><?= $content->maleta_hingreso; ?></span></td>
-              <td class="fecha"><?= $content->maleta_fsalida; ?> <span class="secundario"><?= $content->maleta_hsalida; ?></span></td>
+              <td class="fecha">
+                <?php if ($pendiente) { ?>
+                  <?= $sinDato; ?>
+                <?php } else { ?>
+                  <?= $content->maleta_fsalida; ?> <span class="secundario"><?= $content->maleta_hsalida; ?></span>
+                <?php } ?>
+              </td>
               <td>
-                <?php echo $content->maleta_over_tipo;
+                <?php echo $content->maleta_over_tipo ?: $sinDato;
                 $dataOver = [];
                 $dataOver['N'] = 'Nacional';
                 $dataOver['I'] = 'Internacional';
@@ -336,24 +343,24 @@
 
                 ?>
               </td>
-              <td><?= $salida['vuelo']; ?></td>
+              <td class="vuelo"><?= $salida['vuelo'] != '—' ? $salida['vuelo'] : $sinDato; ?></td>
               <td class="fecha">
                 <?php if ($salida['salida_programada']) { ?>
                   <span data-bs-toggle="tooltip"
                     title="Programada: <?= $salida['salida_programada']; ?>"><?= $salida['salida']; ?> <i
                       class="fas fa-clock text-danger"></i></span>
                 <?php } else { ?>
-                  <?= $salida['salida']; ?>
+                  <?= $salida['salida'] ?: $sinDato; ?>
                 <?php } ?>
               </td>
               <td class="tiempo-restante">
-                <?= $pendiente ? $salida['tiempo_restante'] : ''; ?>
+                <?= $pendiente && $salida['tiempo_restante'] != '—' ? $salida['tiempo_restante'] : $sinDato; ?>
                 <?php if ($etiqueta != '') { ?>
                   <span class="etiqueta"><?= $etiqueta; ?></span>
                 <?php } ?>
               </td>
               <td>
-                <?= $content->maleta_minutos_disponibles !== null ? Core_Model_Vuelos::formatoMinutos($content->maleta_minutos_disponibles) : ''; ?>
+                <?= $content->maleta_minutos_disponibles !== null ? Core_Model_Vuelos::formatoMinutos($content->maleta_minutos_disponibles) : $sinDato; ?>
               </td>
               <td class="text-right">
                 <div class="acciones">

@@ -303,7 +303,8 @@ class Core_Model_Vuelos
    * Datos de salida y urgencia de una maleta para las pantallas y el listado.
    * @param object $maleta fila de maletas
    * @param object|null $vuelo fila de vuelos (si la maleta tiene vuelo del XML)
-   * @return array 'urgencia': alta (rojo), media (amarillo), baja (verde), salio (rojo) o ninguna (sin color)
+   * @return array 'urgencia': alta (rojo), media (amarillo), baja (verde), salio (rojo) o ninguna (sin color);
+   *               'minutos': los que faltan para la salida (null si no aplica)
    */
   public static function estadoSalida($maleta, $vuelo)
   {
@@ -312,6 +313,7 @@ class Core_Model_Vuelos
       'salida' => '',
       'salida_programada' => '',
       'tiempo_restante' => '—',
+      'minutos' => null,
       'urgencia' => 'ninguna',
     ];
     if ($maleta->maleta_vuelo_manual == 1) {
@@ -344,6 +346,7 @@ class Core_Model_Vuelos
       $res['urgencia'] = 'salio';
     } else {
       $res['tiempo_restante'] = self::formatoMinutos($minutos);
+      $res['minutos'] = $minutos;
       if ($minutos < self::MINUTOS_ROJO) {
         $res['urgencia'] = 'alta';
       } elseif ($minutos <= self::MINUTOS_VERDE) {
