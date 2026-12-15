@@ -308,7 +308,6 @@
             $etiqueta = '';
             if ($inactiva) {
               $claseFila = 'inactivo';
-              $etiqueta = mb_strtoupper($salida['tiempo_restante'], 'UTF-8');
             } elseif ($pendiente && isset($estilos[$salida['urgencia']])) {
               list($claseFila, $etiqueta) = $estilos[$salida['urgencia']];
             }
@@ -347,7 +346,7 @@
                 <?php } ?>
               </td>
               <td class="tiempo-restante">
-                <?= $pendiente && !$inactiva ? $salida['tiempo_restante'] : ''; ?>
+                <?= $inactiva ? '—' : ($pendiente ? $salida['tiempo_restante'] : ''); ?>
                 <?php if ($etiqueta != '') { ?>
                   <span class="etiqueta"><?= $etiqueta; ?></span>
                 <?php } ?>

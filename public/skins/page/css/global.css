@@ -835,12 +835,6 @@ header .header .logo {
   color: var(--verde);
 }
 
-.tabla-pantalla .inactivo .etiqueta {
-  margin-left: 0;
-  border: 1px solid currentColor;
-  background-color: transparent;
-}
-
 /* Sobre el color, el estado y el logo van en fondo blanco para que se lean */
 .tabla-pantalla tbody tr:not([class=""]) .badge {
   background-color: #fff !important;

@@ -3687,11 +3687,6 @@ body.lote-cargando-abierto {
   color: var(--verde);
 }
 
-.tabla-maletas .inactivo .etiqueta {
-  border: 1px solid currentColor;
-  background-color: transparent;
-}
-
 /* Los botones y el icono de cambio de hora no se pierden sobre el color */
 .tabla-maletas tbody tr:not([class=""]) .btn-sm {
   border: 1px solid #fff;

@@ -17,10 +17,10 @@ function claseFila(item) {
   return URGENCIAS[item.urgencia] ? URGENCIAS[item.urgencia].clase : "";
 }
 
-// Tiempo restante con su etiqueta de texto, para no depender solo del color
+// Tiempo restante con su etiqueta (URGENTE, PRÓXIMO o A TIEMPO); en las inactivas no se muestra
 function tiempoRestante(item) {
   if (esInactiva(item)) {
-    return `<span class="etiqueta">${item.tiempo_restante.toUpperCase()}</span>`;
+    return "—";
   }
   const urgencia = URGENCIAS[item.urgencia];
   return (
