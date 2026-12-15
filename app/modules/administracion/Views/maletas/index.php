@@ -1,11 +1,47 @@
 <h1 class="titulo-principal"><i class="fas fa-cogs"></i> <?php echo $this->titlesection; ?></h1>
 <div class="container-fluid">
   <style>
-    #toggle-filtros-maletas .fa-chevron-down { transition: transform .2s ease; }
-    #toggle-filtros-maletas[aria-expanded="true"] .fa-chevron-down { transform: rotate(180deg); }
+    #toggle-filtros-maletas .fa-chevron-down {
+      transition: transform .2s ease;
+    }
+
+    #toggle-filtros-maletas[aria-expanded="true"] .fa-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    .paginacion-maletas {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+
+    .paginacion-maletas .pag-solo-movil {
+      display: none;
+    }
+
+    @media (max-width: 575.98px) {
+
+      .paginacion-maletas .pag-lejos,
+      .paginacion-maletas .pag-solo-escritorio,
+      .paginacion-maletas .pag-texto {
+        display: none;
+      }
+
+      .paginacion-maletas .pag-solo-movil {
+        display: list-item;
+      }
+
+      .paginacion-maletas .page-link {
+        padding: .3rem .6rem;
+        font-size: .85rem;
+        min-width: 2rem;
+        text-align: center;
+      }
+    }
   </style>
-  <button id="toggle-filtros-maletas" class="btn btn-azul w-100 d-lg-none mt-4 mb-3 d-flex align-items-center justify-content-between py-2 px-3" type="button"
-    data-bs-toggle="collapse" data-bs-target="#filtros-maletas" aria-expanded="false" aria-controls="filtros-maletas">
+  <button id="toggle-filtros-maletas"
+    class="btn btn-azul w-100 d-lg-none mt-4 mb-3 d-flex align-items-center justify-content-between py-2 px-3"
+    type="button" data-bs-toggle="collapse" data-bs-target="#filtros-maletas" aria-expanded="false"
+    aria-controls="filtros-maletas">
     <span><i class="fas fa-filter"></i> Filtros</span>
     <span><small class="mr-2 me-2">Mostrar / ocultar</small><i class="fas fa-chevron-down"></i></span>
   </button>
@@ -145,52 +181,55 @@
       </div>
     </div>
   </form>
-  <?php if ($this->totalpages > 1): ?>
-    <div class="mt-4 mb-5 ">
-      <nav aria-label="Paginación">
-        <ul class="pagination justify-content-center">
-          <?php
-          $url = $this->route;
-          $maxSide = 5; // mostrar hasta 5 páginas a cada lado
-          $start = max(1, $this->page - $maxSide);
-          $end = min($this->totalpages, $this->page + $maxSide);
-
-          if ($this->page != 1) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($this->page - 1) . '">&laquo; Anterior</a></li>';
-          }
-
-          // Mostrar primera página y puntos si es necesario
-          if ($start > 1) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=1">1</a></li>';
-            if ($start > 2) {
-              echo '<li class="page-item disabled"><span class="page-link">...</span></li>';
-            }
-          }
-
-          for ($i = $start; $i <= $end; $i++) {
-            if ($this->page == $i) {
-              echo '<li class="active page-item"><a class="page-link">' . $this->page . '</a></li>';
-            } else {
-              echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . $i . '">' . $i . '</a></li>';
-            }
-          }
-
-          // Mostrar puntos y última página si es necesario
-          if ($end < $this->totalpages) {
-            if ($end < $this->totalpages - 1) {
-              echo '<li class="page-item disabled"><span class="page-link">...</span></li>';
-            }
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . $this->totalpages . '">' . $this->totalpages . '</a></li>';
-          }
-
-          if ($this->page != $this->totalpages) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($this->page + 1) . '">Siguiente &raquo;</a></li>';
-          }
-          ?>
-        </ul>
-      </nav>
-    </div>
-  <?php endif; ?>
+  <?php
+  // Paginacion (se muestra arriba y abajo de la tabla).
+  // En escritorio: hasta 5 paginas a cada lado. En celular: primera, actual +-1 y ultima.
+  $paginacion = '';
+  if ($this->totalpages > 1) {
+    $url = $this->route;
+    $pag = (int) $this->page;
+    $total = (int) $this->totalpages;
+    $visibleEscritorio = function ($i) use ($pag, $total) {
+      return $i == 1 || $i == $total || abs($i - $pag) <= 5;
+    };
+    $visibleMovil = function ($i) use ($pag, $total) {
+      return $i == 1 || $i == $total || abs($i - $pag) <= 1;
+    };
+    $items = '';
+    if ($pag != 1) {
+      $items .= '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($pag - 1) . '" aria-label="Anterior">&laquo;<span class="pag-texto"> Anterior</span></a></li>';
+    }
+    $huecoEscritorio = false;
+    $huecoMovil = false;
+    for ($i = 1; $i <= $total; $i++) {
+      $enEscritorio = $visibleEscritorio($i);
+      $enMovil = $visibleMovil($i);
+      // Puntos suspensivos, uno por hueco y por tamano de pantalla
+      if (!$enEscritorio && !$huecoEscritorio) {
+        $items .= '<li class="page-item disabled pag-solo-escritorio"><span class="page-link">...</span></li>';
+      }
+      if (!$enMovil && !$huecoMovil) {
+        $items .= '<li class="page-item disabled pag-solo-movil"><span class="page-link">...</span></li>';
+      }
+      $huecoEscritorio = !$enEscritorio;
+      $huecoMovil = !$enMovil;
+      if (!$enEscritorio) {
+        continue;
+      }
+      $clase = 'page-item' . ($enMovil ? '' : ' pag-lejos');
+      if ($i == $pag) {
+        $items .= '<li class="active ' . $clase . '"><a class="page-link" aria-current="page">' . $i . '</a></li>';
+      } else {
+        $items .= '<li class="' . $clase . '"><a class="page-link" href="' . $url . '?page=' . $i . '">' . $i . '</a></li>';
+      }
+    }
+    if ($pag != $total) {
+      $items .= '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($pag + 1) . '" aria-label="Siguiente"><span class="pag-texto">Siguiente </span>&raquo;</a></li>';
+    }
+    $paginacion = '<div class="mt-4 mb-5"><nav aria-label="Paginación"><ul class="pagination paginacion-maletas justify-content-center">' . $items . '</ul></nav></div>';
+  }
+  echo $paginacion;
+  ?>
   <div class="content-dashboard">
     <div class="franja-paginas">
       <div class="row">
@@ -224,9 +263,11 @@
           <?php if (
             Session::getInstance()->get('kt_login_level') == '1' || Session::getInstance()->get('kt_login_level') == '2' || Session::getInstance()->get('kt_login_level') == '3'
           ) { ?>
-            <div class="text-right flex-fill flex-lg-grow-0 mr-2 me-2"><a class="btn btn-sm btn-success btn-block" href="<?php echo $this->route . "/registrar"; ?>">
+            <div class="text-right flex-fill flex-lg-grow-0 mr-2 me-2"><a class="btn btn-sm btn-success btn-block"
+                href="<?php echo $this->route . "/registrar"; ?>">
                 <i class="fas fa-plus-square"></i> Registrar</a></div>
-            <div class="text-right flex-fill flex-lg-grow-0"><a class="btn btn-sm btn-success btn-block" href="<?php echo $this->route . "/reclamar"; ?>">
+            <div class="text-right flex-fill flex-lg-grow-0"><a class="btn btn-sm btn-success btn-block"
+                href="<?php echo $this->route . "/reclamar"; ?>">
                 <i class="fas fa-plus-square"></i> Reclamar</a></div>
           <?php } ?>
         </div>
@@ -254,7 +295,7 @@
         </thead>
         <tbody>
           <?php foreach ($this->lists as $content) { ?>
-           
+
             <?php $id = $content->maleta_id; ?>
             <?php
             $salida = $this->salidas[$id];
@@ -281,7 +322,7 @@
                 $dataOver['N'] = 'Nacional';
                 $dataOver['I'] = 'Internacional';
                 if ($content->maleta_over_lugar != '' && $content->maleta_over_tipo == 1) {
-                  echo " / " .  $dataOver[$content->maleta_over_lugar];
+                  echo " / " . $dataOver[$content->maleta_over_lugar];
                 }
 
                 ?>
@@ -289,13 +330,17 @@
               <td><?= $salida['vuelo']; ?></td>
               <td>
                 <?php if ($salida['salida_programada']) { ?>
-                  <span data-bs-toggle="tooltip" title="Programada: <?= $salida['salida_programada']; ?>"><?= $salida['salida']; ?> <i class="fas fa-clock text-danger"></i></span>
+                  <span data-bs-toggle="tooltip"
+                    title="Programada: <?= $salida['salida_programada']; ?>"><?= $salida['salida']; ?> <i
+                      class="fas fa-clock text-danger"></i></span>
                 <?php } else { ?>
                   <?= $salida['salida']; ?>
                 <?php } ?>
               </td>
               <td><?= $pendiente ? $salida['tiempo_restante'] : ''; ?></td>
-              <td><?= $content->maleta_minutos_disponibles !== null ? Core_Model_Vuelos::formatoMinutos($content->maleta_minutos_disponibles) : ''; ?></td>
+              <td>
+                <?= $content->maleta_minutos_disponibles !== null ? Core_Model_Vuelos::formatoMinutos($content->maleta_minutos_disponibles) : ''; ?>
+              </td>
               <td class="text-right">
                 <div>
                   <?php if (Session::getInstance()->get('kt_login_level') == '1') { ?>
@@ -335,50 +380,5 @@
     <input type="hidden" id="csrf" value="<?php echo $this->csrf ?>"><input type="hidden" id="page-route"
       value="<?php echo $this->route; ?>/changepage">
   </div>
-  <?php if ($this->totalpages > 1): ?>
-    <div class="mt-4 mb-5 ">
-      <nav aria-label="Paginación">
-        <ul class="pagination justify-content-center">
-          <?php
-          $url = $this->route;
-          $maxSide = 5; // mostrar hasta 5 páginas a cada lado
-          $start = max(1, $this->page - $maxSide);
-          $end = min($this->totalpages, $this->page + $maxSide);
-
-          if ($this->page != 1) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($this->page - 1) . '">&laquo; Anterior</a></li>';
-          }
-
-          // Mostrar primera página y puntos si es necesario
-          if ($start > 1) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=1">1</a></li>';
-            if ($start > 2) {
-              echo '<li class="page-item disabled"><span class="page-link">...</span></li>';
-            }
-          }
-
-          for ($i = $start; $i <= $end; $i++) {
-            if ($this->page == $i) {
-              echo '<li class="active page-item"><a class="page-link">' . $this->page . '</a></li>';
-            } else {
-              echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . $i . '">' . $i . '</a></li>';
-            }
-          }
-
-          // Mostrar puntos y última página si es necesario
-          if ($end < $this->totalpages) {
-            if ($end < $this->totalpages - 1) {
-              echo '<li class="page-item disabled"><span class="page-link">...</span></li>';
-            }
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . $this->totalpages . '">' . $this->totalpages . '</a></li>';
-          }
-
-          if ($this->page != $this->totalpages) {
-            echo '<li class="page-item"><a class="page-link" href="' . $url . '?page=' . ($this->page + 1) . '">Siguiente &raquo;</a></li>';
-          }
-          ?>
-        </ul>
-      </nav>
-    </div>
-  <?php endif; ?>
+  <?php echo $paginacion; ?>
 </div>

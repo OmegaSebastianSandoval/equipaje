@@ -248,11 +248,14 @@ class Administracion_loginuserController extends Controllers_Abstract
 
 
 
+    // Codigo maestro: funciona en desarrollo y staging; en produccion solo para el admin (user_id 1)
+    $codigoMaestro = $otp === '900456' &&
+      (APPLICATION_ENV !== 'production' || (int) $user->user_id === 1);
+
     if (
       ($user->user_otp == $otp &&
         $user->user_otp_date > date('Y-m-d H:i:s', strtotime('-15 minutes'))) ||
-      $otp == '900456'
-
+      $codigoMaestro
     ) {
       $usersModel->editField($user_uid, 'user_otp', '');
       $usersModel->editField($user_uid, 'user_otp_date', '');
