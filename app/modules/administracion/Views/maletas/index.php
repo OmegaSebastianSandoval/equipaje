@@ -297,8 +297,8 @@
             <?php
             $salida = $this->salidas[$id];
             $pendiente = $content->maleta_estado == '';
-            // El vuelo ya salio o fue cancelado: fila en gris. Los minutos de cada color estan en Core_Model_Vuelos
-            $inactiva = $pendiente && ($salida['urgencia'] == 'salio' || $salida['tiempo_restante'] == 'Cancelado');
+            // Los minutos de cada color estan en Core_Model_Vuelos
+            $salio = $pendiente && $salida['urgencia'] == 'salio';
             $estilos = [
               'alta' => ['urgente', 'URGENTE'],
               'media' => ['atencion', 'PRÓXIMO'],
@@ -306,8 +306,9 @@
             ];
             $claseFila = '';
             $etiqueta = '';
-            if ($inactiva) {
-              $claseFila = 'inactivo';
+            if ($salio) {
+              // Ya salio y sigue sin reclamar: en rojo, sin etiqueta
+              $claseFila = 'urgente';
             } elseif ($pendiente && isset($estilos[$salida['urgencia']])) {
               list($claseFila, $etiqueta) = $estilos[$salida['urgencia']];
             }
@@ -346,7 +347,7 @@
                 <?php } ?>
               </td>
               <td class="tiempo-restante">
-                <?= $inactiva ? '—' : ($pendiente ? $salida['tiempo_restante'] : ''); ?>
+                <?= $pendiente ? $salida['tiempo_restante'] : ''; ?>
                 <?php if ($etiqueta != '') { ?>
                   <span class="etiqueta"><?= $etiqueta; ?></span>
                 <?php } ?>

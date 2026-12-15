@@ -746,8 +746,6 @@ header .header .logo {
   --ambar-barra: #FFD966;
   --verde: #0B7A3B;
   --verde-barra: #3DDC84;
-  --gris: #3A3F44;
-  --gris-barra: #8A9099;
 }
 
 .tabla-pantalla {
@@ -762,8 +760,7 @@ header .header .logo {
 
 .tabla-pantalla .urgente,
 .tabla-pantalla .atencion,
-.tabla-pantalla .atiempo,
-.tabla-pantalla .inactivo {
+.tabla-pantalla .atiempo {
   --linea: rgba(255, 255, 255, .25);
 }
 
@@ -783,12 +780,6 @@ header .header .logo {
   --fondo: var(--verde);
   --texto: #fff;
   --barra: var(--verde-barra);
-}
-
-.tabla-pantalla .inactivo {
-  --fondo: var(--gris);
-  --texto: #E6E6E6;
-  --barra: var(--gris-barra);
 }
 
 .tabla-pantalla tbody td {

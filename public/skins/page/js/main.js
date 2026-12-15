@@ -5,23 +5,16 @@ const URGENCIAS = {
   baja: { clase: "atiempo", etiqueta: "A TIEMPO" },
 };
 
-// El vuelo ya salio o fue cancelado: la fila va en gris y al final de la lista
-function esInactiva(item) {
-  return item.urgencia === "salio" || item.tiempo_restante === "Cancelado";
-}
-
+// El vuelo ya salio y la maleta sigue sin reclamar: en rojo, sin etiqueta
 function claseFila(item) {
-  if (esInactiva(item)) {
-    return "inactivo";
+  if (item.urgencia === "salio") {
+    return "urgente";
   }
   return URGENCIAS[item.urgencia] ? URGENCIAS[item.urgencia].clase : "";
 }
 
-// Tiempo restante con su etiqueta (URGENTE, PRÓXIMO o A TIEMPO); en las inactivas no se muestra
+// Tiempo restante con su etiqueta (URGENTE, PRÓXIMO o A TIEMPO); "Salió" y "Cancelado" van sin etiqueta
 function tiempoRestante(item) {
-  if (esInactiva(item)) {
-    return "—";
-  }
   const urgencia = URGENCIAS[item.urgencia];
   return (
     item.tiempo_restante +
@@ -71,10 +64,7 @@ $(document).ready(function () {
             response.status === "success" &&
             Array.isArray(response.data)
           ) {
-            // Las inactivas van al final; el resto conserva el orden del servidor
-            maletas = response.data
-              .filter((item) => !esInactiva(item))
-              .concat(response.data.filter(esInactiva));
+            maletas = response.data;
             siguiente = 0;
             mostrarPagina();
           } else {
